@@ -1375,6 +1375,12 @@ export const en = {
     email: 'Email',
     password: 'Password',
     minLength: 'At least 8 characters.',
+    // "Continue with Google" on /login and /signup.
+    google: {
+      continue: 'Continue with Google',
+      pending: 'Opening Google…',
+      or: 'or',
+    },
     login: {
       kicker: 'Welcome back',
       title: 'Log in',
@@ -1431,6 +1437,7 @@ export const en = {
       rateLimit: 'Email rate limit exceeded',
       linkInvalid: 'Email link is invalid or has expired',
       samePassword: 'New password should be different from the old password.',
+      oauth: "Google sign-in didn't go through. Please try again, or use your email and password.",
     },
   },
 

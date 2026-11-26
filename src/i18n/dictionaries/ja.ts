@@ -1295,6 +1295,11 @@ export const ja: Dictionary = {
     email: 'メールアドレス',
     password: 'パスワード',
     minLength: '8文字以上で設定してください。',
+    google: {
+      continue: 'Googleで続ける',
+      pending: 'Googleを開いています…',
+      or: 'または',
+    },
     login: {
       kicker: 'おかえりなさい',
       title: 'ログイン',
@@ -1351,6 +1356,7 @@ export const ja: Dictionary = {
       rateLimit: 'メールの送信回数が上限に達しました。しばらく時間をおいてからお試しください。',
       linkInvalid: 'メールのリンクが無効か、有効期限が切れています。',
       samePassword: '今と同じパスワードは使えません。別のパスワードにしてください。',
+      oauth: 'Googleでのログインが完了しませんでした。もう一度お試しいただくか、メールアドレスとパスワードでログインしてください。',
     },
   },
 

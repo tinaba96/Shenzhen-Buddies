@@ -1295,6 +1295,11 @@ export const zhHans: Dictionary = {
     email: '邮箱',
     password: '密码',
     minLength: '至少 8 位。',
+    google: {
+      continue: '使用 Google 继续',
+      pending: '正在打开 Google…',
+      or: '或',
+    },
     login: {
       kicker: '欢迎回来',
       title: '登录',
@@ -1351,6 +1356,7 @@ export const zhHans: Dictionary = {
       rateLimit: '邮件发得太频繁了，请稍后再试。',
       linkInvalid: '邮件链接无效或已经过期。',
       samePassword: '新密码不能和旧密码一样。',
+      oauth: 'Google 登录没有成功。请再试一次，或者用邮箱和密码登录。',
     },
   },
 

@@ -15,6 +15,7 @@ const CODES: Record<string, keyof AuthErrors> = {
   mismatch: 'mismatch',
   open_link: 'openLink',
   expired: 'expired',
+  oauth: 'oauth',
 }
 
 const SUPABASE_MESSAGES: Record<string, keyof AuthErrors> = {

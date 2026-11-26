@@ -1304,6 +1304,11 @@ export const zhHant: Dictionary = {
     email: '電郵',
     password: '密碼',
     minLength: '最少 8 個字元。',
+    google: {
+      continue: '使用 Google 繼續',
+      pending: '正在開啟 Google……',
+      or: '或',
+    },
     login: {
       kicker: '歡迎回來',
       title: '登入',
@@ -1360,6 +1365,7 @@ export const zhHant: Dictionary = {
       rateLimit: '電郵寄得太頻密，請稍後再試。',
       linkInvalid: '電郵連結無效或已經過期。',
       samePassword: '新密碼不可以和舊密碼相同。',
+      oauth: 'Google 登入未能完成。請再試一次，或者用電郵和密碼登入。',
     },
   },
 
