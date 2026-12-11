@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { GoogleSignInButton } from '@/components/GoogleSignInButton'
 import { fill } from '@/i18n'
 import { getI18n } from '@/i18n/server'
 import { isValidReviewLinkKey, officialGuideId } from '@/lib/config'
@@ -8,9 +9,10 @@ import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { ReviewForm } from './ReviewForm'
 
 // The open review page — the link the guide sends to tourists whose tour was
-// arranged outside the website. Stars, a few words, name and photo, plus
-// email and password when signed out: one submit makes the account and
-// publishes the review (./actions). Booked tourists keep using
+// arranged outside the website. Stars, a few words, a name and an optional
+// photo, plus email and password when signed out: one submit makes the
+// account and publishes the review (./actions). Or "Continue with Google"
+// first, and then just the review. Booked tourists keep using
 // /guide/review/[id]. The link carries a secret code (?k=, REVIEW_LINK_KEY)
 // so the page cannot be found by guessing /review.
 
@@ -112,6 +114,23 @@ export default async function OpenReviewPage({ searchParams }: Props) {
                 {t.auth.signup.loginLink}
               </Link>
             </p>
+          )}
+          {!user && (
+            // Signs in and comes back here with the code, so the form then
+            // asks only for the review, as it does for anyone signed in.
+            <div className="mt-6 space-y-5">
+              <GoogleSignInButton
+                label={t.auth.google.continue}
+                pendingLabel={t.auth.google.pending}
+                next={`/review?k=${encodeURIComponent(sp.k ?? '')}`}
+                from="login"
+              />
+              <div className="flex items-center gap-3 text-xs text-zinc-500">
+                <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                {t.auth.google.or}
+                <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+              </div>
+            </div>
           )}
           <ReviewForm
             signedIn={!!user}

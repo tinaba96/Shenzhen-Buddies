@@ -131,12 +131,11 @@ export function ReviewForm({
 
       <label className="block">
         <span className="text-sm font-medium">{l.photo}</span>
-        {hasPhoto && (
-          <span className="ml-1 text-xs text-zinc-500">{l.photoKeep}</span>
-        )}
+        <span className="ml-1 text-xs text-zinc-500">
+          {hasPhoto ? l.photoKeep : l.starsOptional}
+        </span>
         <ImageUpload
           name="photo"
-          required={!hasPhoto}
           className="mt-1 block w-full text-sm text-zinc-600 file:mr-3 file:rounded-full file:border-0 file:bg-zinc-100 file:px-4 file:py-2 file:text-sm file:font-medium hover:file:bg-zinc-200 dark:text-zinc-400 dark:file:bg-zinc-800 dark:hover:file:bg-zinc-700"
         />
       </label>

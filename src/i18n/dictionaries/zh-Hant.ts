@@ -974,7 +974,6 @@ export const zhHant: Dictionary = {
     errors: {
       invalidLink: '這個評價連結無效，請向你的嚮導索取最新的連結。',
       body: '請寫幾句這次出遊的感受。',
-      photo: '請加一張個人相片。',
       thumb: '請選擇👍或👎。',
       noGuide: '暫時不接受評價。',
       stars: '請選擇 1 至 5 星。',

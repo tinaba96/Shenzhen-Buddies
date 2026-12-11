@@ -965,7 +965,6 @@ export const zhHans: Dictionary = {
     errors: {
       invalidLink: '这个评价链接无效，请向你的向导要一个最新的链接。',
       body: '请写几句这次出去玩的感受。',
-      photo: '请上传一张头像。',
       thumb: '请点一下👍或👎。',
       noGuide: '暂时还不能写评价。',
       stars: '请选择 1 到 5 颗星。',

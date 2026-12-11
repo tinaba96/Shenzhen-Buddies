@@ -1026,7 +1026,6 @@ export const en = {
     errors: {
       invalidLink: "This review link isn't valid. Please ask your guide for the latest link.",
       body: 'Please write a few words about your outing.',
-      photo: 'Please add a profile photo.',
       thumb: 'Pick thumbs up or thumbs down.',
       noGuide: 'Reviews are not open right now.',
       stars: 'Pick from 1 to 5 stars.',
