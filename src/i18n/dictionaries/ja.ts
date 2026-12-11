@@ -925,7 +925,7 @@ export const ja: Dictionary = {
   openReview: {
     kicker: 'Shenzhen Buddies',
     title: '{name}さんとのお出かけはいかがでしたか？',
-    sub: 'レビューの投稿とアカウント登録が一度にできます。1分ほどで終わります。',
+    sub: 'レビューは1分ほどで投稿できます。アカウント登録は不要です。',
     subSignedIn: 'ログイン中なので、👍か👎を選んでひとこと書くだけでOKです。',
     haveAccount: 'すでにアカウントをお持ちの方は',
     thumb: '{name}さんをおすすめしますか？',
@@ -941,7 +941,8 @@ export const ja: Dictionary = {
     photoKeep: '（変更しない場合は空欄のまま）',
     wordsHint: '（10〜100文字）',
     passwordConfirm: 'パスワード（確認用）',
-    accountHint: 'Shenzhen Buddiesのアカウントも同時に作成されます。次のお出かけの予約にもそのまま使えます。',
+    account: 'アカウントを作成',
+    accountHint: '入力するとShenzhen Buddiesのアカウントが作成され、次のお出かけの予約にも使えます。不要なら空欄のままで大丈夫です。',
     pending: '投稿中…',
     submit: 'レビューを投稿する',
     consent: 'レビュー、お名前、写真はガイドのプロフィールに掲載されます。投稿すると、利用規約とプライバシーポリシーに同意したものとみなされます。',

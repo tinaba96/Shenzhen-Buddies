@@ -934,7 +934,7 @@ export const zhHant: Dictionary = {
   openReview: {
     kicker: 'Shenzhen Buddies',
     title: '這次和{name}出遊感覺怎樣？',
-    sub: '留下評價的同時一併註冊帳號，大約一分鐘就完成。',
+    sub: '留下評價大約一分鐘，不需要註冊帳號。',
     subSignedIn: '你已經登入，選好👍或👎、寫幾句就可以了。',
     haveAccount: '已經有帳號？',
     thumb: '你會推薦{name}嗎？',
@@ -950,7 +950,8 @@ export const zhHant: Dictionary = {
     photoKeep: '（不更換的話留空即可）',
     wordsHint: '（10–100 字）',
     passwordConfirm: '再輸入一次密碼',
-    accountHint: '發佈後會自動為你建立 Shenzhen Buddies 帳號，下次出遊也可以直接用來預約。',
+    account: '建立帳號',
+    accountHint: '填寫後會為你建立 Shenzhen Buddies 帳號，下次出遊也可以直接用來預約。不需要的話留空就可以。',
     pending: '發佈中……',
     submit: '發佈評價',
     consent: '你的評價、名字和相片會公開在嚮導的個人頁面上。發佈即表示你同意我們的服務條款及私隱政策。',

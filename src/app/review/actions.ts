@@ -17,10 +17,12 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 // The open review page (/review): a link the guide shares with tourists whose
-// tour was arranged outside the website. One submit signs them up (unless
-// they are already signed in), saves their name and photo to a tourist
-// profile, and publishes the review. There is no approval step; the admin is
-// emailed each one and can delete a bad one in Supabase.
+// tour was arranged outside the website. One submit publishes the review and,
+// when they fill in email and password, signs them up and saves their name and
+// photo to a tourist profile. Signed in, the account they have is used; with
+// neither, the review is posted as a guest with its own name and photo. There
+// is no approval step; the admin is emailed each one and can delete a bad one
+// from the guide's profile.
 //
 // Every write after sign-up goes through the service-role client: RLS on
 // reviews only admits tourists with a finished booking (0016), and a new
@@ -112,15 +114,18 @@ export async function submitOpenReview(
     data: { user: current },
   } = await supabase.auth.getUser()
 
-  let userId: string
-  let email: string
+  // null for a guest: signed out, with email and password left empty.
+  let userId: string | null
+  let email = ''
   let needsConfirmation = false
+  const password = String(formData.get('password') ?? '')
   if (current) {
     if (current.id === guideId) return fail(e.self)
     userId = current.id
     email = current.email ?? ''
+  } else if (!values.email && !password) {
+    userId = null
   } else {
-    const password = String(formData.get('password') ?? '')
     if (!values.email) return fail(e.email)
     if (password.length < 8) return fail(e.password)
     // A typo here would lock them out of the account they are making.
@@ -152,7 +157,10 @@ export async function submitOpenReview(
 
   let avatarPath: string | null = null
   if (hasPhoto) {
-    const path = `${userId}/avatar.${MIME_TO_EXT[photo.type]}`
+    // A guest has no account folder, so their photo gets a name of its own.
+    const path = userId
+      ? `${userId}/avatar.${MIME_TO_EXT[photo.type]}`
+      : `guests/${crypto.randomUUID()}.${MIME_TO_EXT[photo.type]}`
     const { error } = await admin.storage
       .from('avatars')
       .upload(path, photo, { contentType: photo.type, upsert: true })
@@ -161,44 +169,59 @@ export async function submitOpenReview(
     else avatarPath = path
   }
 
-  // Keep the guide a guide; everyone else reviewing here is a tourist.
-  const { data: existing, error: lookupError } = await admin
-    .from('profiles')
-    .select('role')
-    .eq('id', userId)
-    .maybeSingle<{ role: string }>()
-  // Without the lookup, the upsert below could turn a guide into a tourist.
-  if (lookupError) {
-    console.error('Open review profile lookup failed:', lookupError)
-    return fail(e.generic)
-  }
-  const profile: Record<string, unknown> = {
-    id: userId,
-    role: existing?.role === 'guide' ? 'guide' : 'tourist',
-    display_name: values.name,
-  }
-  if (avatarPath) profile.avatar_path = avatarPath
-  const { error: profileError } = await admin
-    .from('profiles')
-    .upsert(profile, { onConflict: 'id' })
-  if (profileError) {
-    console.error('Open review profile upsert failed:', profileError)
-    return fail(e.generic)
+  const review = {
+    reviewee_id: guideId,
+    thumb: values.thumb,
+    stars: values.stars || null,
+    body: values.body ? values.body.slice(0, 5000) : null,
   }
 
-  const { error: reviewError } = await admin.from('reviews').upsert(
-    {
-      reviewer_id: userId,
-      reviewee_id: guideId,
-      thumb: values.thumb,
-      stars: values.stars || null,
-      body: values.body ? values.body.slice(0, 5000) : null,
-    },
-    { onConflict: 'reviewer_id,reviewee_id' },
-  )
-  if (reviewError) {
-    console.error('Open review upsert failed:', reviewError)
-    return fail(e.generic)
+  if (userId) {
+    // Keep the guide a guide; everyone else reviewing here is a tourist.
+    const { data: existing, error: lookupError } = await admin
+      .from('profiles')
+      .select('role')
+      .eq('id', userId)
+      .maybeSingle<{ role: string }>()
+    // Without the lookup, the upsert below could turn a guide into a tourist.
+    if (lookupError) {
+      console.error('Open review profile lookup failed:', lookupError)
+      return fail(e.generic)
+    }
+    const profile: Record<string, unknown> = {
+      id: userId,
+      role: existing?.role === 'guide' ? 'guide' : 'tourist',
+      display_name: values.name,
+    }
+    if (avatarPath) profile.avatar_path = avatarPath
+    const { error: profileError } = await admin
+      .from('profiles')
+      .upsert(profile, { onConflict: 'id' })
+    if (profileError) {
+      console.error('Open review profile upsert failed:', profileError)
+      return fail(e.generic)
+    }
+
+    const { error: reviewError } = await admin
+      .from('reviews')
+      .upsert({ ...review, reviewer_id: userId }, { onConflict: 'reviewer_id,reviewee_id' })
+    if (reviewError) {
+      console.error('Open review upsert failed:', reviewError)
+      return fail(e.generic)
+    }
+  } else {
+    // A guest review carries its own name and photo (0022). With no account
+    // behind it, each submit is a new review.
+    const { error: reviewError } = await admin.from('reviews').insert({
+      ...review,
+      reviewer_id: null,
+      guest_name: values.name,
+      guest_avatar_path: avatarPath,
+    })
+    if (reviewError) {
+      console.error('Open review guest insert failed:', reviewError)
+      return fail(e.generic)
+    }
   }
 
   // 👍 or 👎, then the stars if they gave any — for both emails.
@@ -249,7 +272,7 @@ export async function submitOpenReview(
     to: adminEmails(),
     subject: `New review — ${rating} from ${values.name}`,
     text: [
-      `${values.name} <${email}> left a review on /review: ${rating}`,
+      `${values.name} ${email ? `<${email}>` : '(guest, no account)'} left a review on /review: ${rating}`,
       '',
       values.body || '(no written review)',
       '',

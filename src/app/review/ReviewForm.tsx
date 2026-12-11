@@ -140,14 +140,19 @@ export function ReviewForm({
         />
       </label>
 
+      {/* Optional: filled in, they make an account; left empty, the review is
+          posted as a guest. */}
       {!signedIn && (
-        <>
+        <fieldset className="space-y-5">
+          <legend className="text-sm font-medium">
+            {l.account}
+            <span className="ml-1 text-xs font-normal text-zinc-500">{l.starsOptional}</span>
+          </legend>
           <label className="block">
             <span className="text-sm font-medium">{l.email}</span>
             <input
               type="email"
               name="email"
-              required
               autoComplete="email"
               defaultValue={v.email}
               className={INPUT}
@@ -158,7 +163,6 @@ export function ReviewForm({
             <input
               type="password"
               name="password"
-              required
               minLength={8}
               autoComplete="new-password"
               className={INPUT}
@@ -172,13 +176,12 @@ export function ReviewForm({
             <input
               type="password"
               name="password_confirm"
-              required
               minLength={8}
               autoComplete="new-password"
               className={INPUT}
             />
           </label>
-        </>
+        </fieldset>
       )}
 
       {/* Honeypot: hidden from people, filled in by bots. */}

@@ -984,7 +984,7 @@ export const en = {
   openReview: {
     kicker: 'Shenzhen Buddies',
     title: 'How was your time with {name}?',
-    sub: 'Leave a review and create your account in one go. It takes about a minute.',
+    sub: 'Leave a review in about a minute. No account needed.',
     subSignedIn: "You're signed in, so just pick a thumb and add a few words.",
     haveAccount: 'Already have an account?',
     thumb: 'Would you recommend {name}?',
@@ -1000,7 +1000,8 @@ export const en = {
     photoKeep: '(leave empty to keep your current one)',
     wordsHint: '(5–50 words)',
     passwordConfirm: 'Confirm password',
-    accountHint: 'This creates your Shenzhen Buddies account, so you can book your next outing with it.',
+    account: 'Create an account',
+    accountHint: 'Fill these in to get a Shenzhen Buddies account you can book your next outing with, or leave them empty.',
     pending: 'Posting…',
     submit: 'Post review',
     consent: "Your review, name and photo are published on your guide's profile. By posting, you agree to our Terms and Privacy Policy.",

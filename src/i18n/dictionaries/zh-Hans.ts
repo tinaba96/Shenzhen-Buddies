@@ -925,7 +925,7 @@ export const zhHans: Dictionary = {
   openReview: {
     kicker: 'Shenzhen Buddies',
     title: '和{name}出去玩得怎么样？',
-    sub: '写评价的同时顺便注册账号，一分钟左右就能搞定。',
+    sub: '写评价大约一分钟，不用注册账号。',
     subSignedIn: '你已经登录了，点个👍或👎、写几句就好。',
     haveAccount: '已经有账号了？',
     thumb: '你会推荐{name}吗？',
@@ -941,7 +941,8 @@ export const zhHans: Dictionary = {
     photoKeep: '（不换的话留空就好）',
     wordsHint: '（10–100 字）',
     passwordConfirm: '再输一次密码',
-    accountHint: '发布后会自动为你注册一个 Shenzhen Buddies 账号，下次出去玩可以直接用它预约。',
+    account: '注册账号',
+    accountHint: '填了就会为你注册一个 Shenzhen Buddies 账号，下次出去玩可以直接用它预约。不想注册的话留空就行。',
     pending: '发布中…',
     submit: '发布评价',
     consent: '你的评价、名字和头像会公开在向导的个人主页上。发布即表示你同意我们的服务条款和隐私政策。',

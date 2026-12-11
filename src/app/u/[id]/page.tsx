@@ -46,7 +46,10 @@ const DEFAULT_COVER =
 
 type ReviewRow = {
   id: string
-  reviewer_id: string
+  // null for a guest review from /review, which names itself instead.
+  reviewer_id: string | null
+  guest_name: string | null
+  guest_avatar_path: string | null
   reviewee_id: string
   stars: number | null
   thumb: 'up' | 'down' | null
@@ -117,7 +120,7 @@ export default async function ProfileDetailPage({ params, searchParams }: Props)
 
   const { data: reviews } = await reader
     .from('reviews')
-    .select('id, reviewer_id, reviewee_id, stars, thumb, body, created_at, updated_at')
+    .select('id, reviewer_id, guest_name, guest_avatar_path, reviewee_id, stars, thumb, body, created_at, updated_at')
     .eq('reviewee_id', id)
     .order('created_at', { ascending: false })
     .returns<ReviewRow[]>()
@@ -147,7 +150,9 @@ export default async function ProfileDetailPage({ params, searchParams }: Props)
   // profiles rule (`visibility = 'public' or id = auth.uid()`) is restated
   // here as a query filter. Reviews from reviewers we can't name still
   // render — the identity degrades to "Traveler", the rating never changes.
-  const reviewerIds = Array.from(new Set(reviewList.map((r) => r.reviewer_id)))
+  const reviewerIds = Array.from(
+    new Set(reviewList.flatMap((r) => (r.reviewer_id ? [r.reviewer_id] : []))),
+  )
   const reviewerById = new Map<string, ReviewerLite>()
   if (reviewerIds.length) {
     const reviewerQuery = reader
@@ -395,10 +400,14 @@ export default async function ProfileDetailPage({ params, searchParams }: Props)
         {reviewCount > 0 && canSeeReviews && (
           <ul className="space-y-3">
             {reviewList.map((r) => {
-              const reviewer = reviewerById.get(r.reviewer_id)
+              const reviewer = r.reviewer_id
+                ? reviewerById.get(r.reviewer_id)
+                : undefined
               // Reviewers whose profile isn't ours to show (private, or hidden
               // from anonymous visitors) keep the review and lose the name.
-              const reviewerName = reviewer?.display_name ?? c.traveler
+              // A guest review shows the name and photo it was posted with.
+              const reviewerName =
+                reviewer?.display_name ?? r.guest_name ?? c.traveler
               return (
                 <li
                   key={r.id}
@@ -406,10 +415,11 @@ export default async function ProfileDetailPage({ params, searchParams }: Props)
                 >
                   <div className="flex items-start gap-3">
                     <Avatar
-                      src={avatarPublicUrl(
-                        reviewer?.avatar_path,
-                        reviewer?.updated_at,
-                      )}
+                      src={
+                        reviewer
+                          ? avatarPublicUrl(reviewer.avatar_path, reviewer.updated_at)
+                          : avatarPublicUrl(r.guest_avatar_path)
+                      }
                       name={reviewerName}
                       size={40}
                     />
