@@ -142,6 +142,10 @@ export default async function OpenReviewPage({ searchParams }: Props) {
               rating: fill(o.rating, { name: guideName }, locale),
               thumb: fill(o.thumb, { name: guideName }, locale),
               placeholder: fill(o.placeholder, { name: guideName }, locale),
+              account: fill(o.account, { name: guideName }, locale),
+              accountPerks: o.accountPerks.map((perk) =>
+                fill(perk, { name: guideName }, locale),
+              ),
               email: t.auth.email,
               password: t.auth.password,
               minLength: t.auth.minLength,

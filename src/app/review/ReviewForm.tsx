@@ -148,6 +148,18 @@ export function ReviewForm({
             {l.account}
             <span className="ml-1 text-xs font-normal text-zinc-500">{l.starsOptional}</span>
           </legend>
+          {/* What an account adds, so skipping it is a choice made knowingly. */}
+          <div className="-mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <p>{l.accountHint}</p>
+            <ul className="mt-2 space-y-1">
+              {l.accountPerks.map((perk) => (
+                <li key={perk} className="flex gap-2">
+                  <span aria-hidden className="text-emerald-600 dark:text-emerald-400">✓</span>
+                  {perk}
+                </li>
+              ))}
+            </ul>
+          </div>
           <label className="block">
             <span className="text-sm font-medium">{l.email}</span>
             <input
@@ -168,7 +180,7 @@ export function ReviewForm({
               className={INPUT}
             />
             <span className="mt-1 block text-xs text-zinc-500">
-              {l.minLength} {l.accountHint}
+              {l.minLength}
             </span>
           </label>
           <label className="block">
