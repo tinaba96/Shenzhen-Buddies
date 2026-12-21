@@ -250,10 +250,10 @@ export default async function ServiceDetailPage({ params, searchParams }: Props)
             </p>
             <p className="mt-3 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
               <strong className="font-semibold">A bilingual local, not an agency.</strong>{' '}
-              Your buddy speaks English and Mandarin and knows how things work
+              Bryan speaks English and Mandarin and knows how things work
               here, but is not a certified interpreter, a sourcing agent or a
               quality inspector. You make the decisions and deal with the
-              seller directly; your buddy makes sure you understand each other.
+              seller directly; Bryan makes sure you understand each other.
             </p>
           </section>
 
@@ -286,7 +286,7 @@ export default async function ServiceDetailPage({ params, searchParams }: Props)
               <div className="rounded-3xl border border-emerald-200 bg-emerald-50/50 p-7 dark:border-emerald-900/50 dark:bg-emerald-950/20">
                 <h2 className="sb-display text-3xl">Request sent!</h2>
                 <p className="mt-3 text-zinc-700 dark:text-zinc-300">
-                  Your buddy will reply on the contact you gave with a quote.
+                  Bryan will reply on the contact you gave with a quote.
                   Nothing is booked or charged until you agree to it.
                 </p>
                 <p className="mt-5 text-sm font-medium">Want a faster reply? Message us directly:</p>
@@ -313,8 +313,8 @@ export default async function ServiceDetailPage({ params, searchParams }: Props)
               <>
                 <h2 className="sb-display text-3xl">Request a quote</h2>
                 <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-                  No account needed. Tell us what you have in mind and your
-                  buddy replies with a price. The more you tell us, the more
+                  No account needed. Tell us what you have in mind and Bryan
+                  replies with a price. The more you tell us, the more
                   accurate the quote.
                 </p>
                 <div className="mt-5 rounded-2xl border border-dashed border-zinc-300 px-5 py-4 text-sm dark:border-zinc-700">

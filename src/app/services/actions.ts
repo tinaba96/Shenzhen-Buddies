@@ -187,7 +187,7 @@ export async function submitServiceRequest(
       text: [
         `Hi ${name},`,
         '',
-        `Thanks for your ${service.title} request. Your buddy will reply on the contact you gave with a quote. Rates start from US$${SERVICE_RATE_FROM_USD} an hour, and the final price depends on what you need.`,
+        `Thanks for your ${service.title} request. Bryan will reply on the contact you gave with a quote. Rates start from US$${SERVICE_RATE_FROM_USD} an hour, and the final price depends on what you need.`,
         '',
         'Nothing has been booked or charged. You only agree once you have seen the quote.',
         `Questions in the meantime: ${base}/contact`,

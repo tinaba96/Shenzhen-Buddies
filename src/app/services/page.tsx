@@ -62,7 +62,7 @@ export default async function ServicesPage() {
             In places like Huaqiangbei, plenty of foreign buyers struggle to
             ask a price, negotiate, or even find out what a product does.
             Bring a local who speaks English and Mandarin. You choose where to
-            go; your buddy helps you ask, understand and negotiate.
+            go; Bryan helps you ask, understand and negotiate.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
             <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur">
@@ -81,8 +81,8 @@ export default async function ServicesPage() {
           <h2 className="sb-display text-2xl sm:text-3xl">Not a tour, and not an agency</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             There is no itinerary. You bring the factory or pick the market,
-            and your buddy comes along to translate, ask questions and help
-            you negotiate. Your buddy is a bilingual local, not a certified
+            and Bryan comes along to translate, ask questions and help
+            you negotiate. Bryan is a bilingual local, not a certified
             interpreter or a sourcing agent, and you always deal with the
             seller directly.
           </p>
@@ -133,7 +133,7 @@ const STEPS = [
   },
   {
     title: 'Get a quote',
-    body: `Your buddy replies on the contact you gave with a price. Rates start from US$${SERVICE_RATE_FROM_USD} an hour.`,
+    body: `Bryan replies on the contact you gave with a price. Rates start from US$${SERVICE_RATE_FROM_USD} an hour.`,
   },
   {
     title: 'Confirm',
@@ -141,7 +141,7 @@ const STEPS = [
   },
   {
     title: 'Go together',
-    body: 'Meet up and go. Your buddy translates, asks your questions and helps you negotiate.',
+    body: 'Meet up and go. Bryan translates, asks your questions and helps you negotiate.',
   },
 ]
 
