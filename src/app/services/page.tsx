@@ -75,20 +75,6 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* NOT A TOUR — above the cards, like the disclaimer on /tours. */}
-      <section className="border-b border-zinc-200 bg-zinc-50/60 dark:border-zinc-800 dark:bg-zinc-950/40">
-        <div className="mx-auto max-w-3xl px-6 py-12 text-center">
-          <h2 className="sb-display text-2xl sm:text-3xl">Not a tour, and not an agency</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            There is no itinerary. You bring the factory or pick the market,
-            and Bryan comes along to translate, ask questions and help
-            you negotiate. Bryan is a bilingual local, not a certified
-            interpreter or a sourcing agent, and you always deal with the
-            seller directly.
-          </p>
-        </div>
-      </section>
-
       {/* THE CARDS */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <ul className="grid gap-6 md:grid-cols-2">

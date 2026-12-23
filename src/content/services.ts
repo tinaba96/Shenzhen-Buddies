@@ -24,9 +24,8 @@
 //
 // PHOTO RULE — same as packages.ts: a `photo` must be one of the founder's
 // own photographs from /public/gallery and must actually show the thing the
-// service is about. Factory Visit has no photo on purpose: there is no
-// factory photograph in the library, and the page uses a typographic
-// treatment instead of borrowing a picture of somewhere else.
+// service is about. A service without one falls back to a typographic
+// treatment rather than borrowing a picture of somewhere else.
 
 export const SERVICE_RATE_FROM_USD = 25
 
@@ -97,6 +96,10 @@ export const services: BusinessService[] = [
       'You found the factory. Bring a local who speaks both languages to the meeting.',
     summary:
       'You already have a factory to visit: a supplier you found online, a contact from a trade fair, a friend’s recommendation. Bryan comes along for the visit, translates on the factory floor and in the meeting room, and helps you ask the questions that are easy to skip. Bryan also helps you make sense of the prices you are quoted and push back where it makes sense.\n\nThis is not a sourcing agency, and we have no factories of our own to recommend. You bring the contact. We help you get more out of the visit.',
+    photo: {
+      src: '/gallery/factory-prototype-workbench.webp',
+      alt: 'A hardware prototype opened up on a workbench, its circuit board and ports exposed among tools and camera modules',
+    },
     where: 'A factory you already have',
     heroMark: '工厂',
     includes: [
@@ -178,8 +181,8 @@ export const services: BusinessService[] = [
     summary:
       'Huaqiangbei and Shenzhen’s wholesale markets are full of things to buy, run by vendors who mostly speak Chinese. A lot of foreign buyers end up pointing at a calculator, unsure what a product does, which part it uses, or whether the price is fair.\n\nYou choose the market. Bryan comes along, asks the vendors your questions about price, specs, what a product or part does, minimum quantities and samples, and translates the answers so you can ask more. Bryan helps you compare stalls and negotiate. There is no set route: you decide where to go and how long to stay.',
     photo: {
-      src: '/gallery/huaqiangbei-electronic-world-night.webp',
-      alt: 'The lit entrance of Huaqiang Electronic World at night, above the Huaqiangbei metro entrance',
+      src: '/gallery/huaqiangbei-bluetooth-stalls.webp',
+      alt: 'Shoppers at the electronics stalls inside a Huaqiangbei mall, under signs for Bluetooth OEM and phone screen protectors',
     },
     where: 'A market you choose',
     heroMark: '市场',

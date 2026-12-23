@@ -243,20 +243,6 @@ export default async function ServiceDetailPage({ params, searchParams }: Props)
             </ol>
           </section>
 
-          {/* HONEST NOTE */}
-          <section className="mt-12 overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-rose-50 p-7 dark:border-amber-900/40 dark:from-amber-950/20 dark:to-rose-950/20">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-300">
-              Good to know
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
-              <strong className="font-semibold">A bilingual local, not an agency.</strong>{' '}
-              Bryan speaks English and Mandarin and knows how things work
-              here, but is not a certified interpreter, a sourcing agent or a
-              quality inspector. You make the decisions and deal with the
-              seller directly; Bryan makes sure you understand each other.
-            </p>
-          </section>
-
           {/* FAQ */}
           <section className="mt-14">
             <h2 className="sb-display text-3xl">Questions</h2>
