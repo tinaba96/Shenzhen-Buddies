@@ -36,9 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: service.tagline,
     alternates: { canonical: `/services/${service.slug}` },
-    // Unlisted until the guide signs off on the copy: reachable by link,
-    // kept out of search and out of the sitemap.
-    robots: { index: false, follow: false },
     openGraph: {
       locale: meta.ogLocale,
       title,

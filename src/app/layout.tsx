@@ -183,6 +183,7 @@ async function SiteHeader() {
   // logged-out visitors too. Messages stays behind login.
   const navLinks = [
     { href: "/tours", label: t.nav.tours },
+    { href: "/services", label: t.nav.services },
     { href: "/explore", label: t.nav.explore },
     { href: "/gallery", label: t.nav.gallery },
     { href: "/blog", label: t.nav.blog },
@@ -204,7 +205,7 @@ async function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="group flex items-center gap-2 font-semibold tracking-tight"
+          className="group flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold tracking-tight"
         >
           <span
             aria-hidden
@@ -213,12 +214,15 @@ async function SiteHeader() {
           <span className="hidden sm:inline">Shenzhen Buddies</span>
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-6 text-sm md:flex">
+        {/* Desktop row from xl (1280px). Below that the hamburger takes over:
+            with Messages, Admin or My schedule added for signed-in users the
+            row does not fit at 1024px. */}
+        <nav className="hidden flex-1 items-center justify-center gap-6 text-sm xl:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="relative text-zinc-600 transition after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gradient-to-r after:from-amber-400 after:to-rose-500 after:transition-all after:duration-300 hover:text-zinc-900 hover:after:w-full dark:text-zinc-300 dark:hover:text-white"
+              className="relative whitespace-nowrap text-zinc-600 transition after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gradient-to-r after:from-amber-400 after:to-rose-500 after:transition-all after:duration-300 hover:text-zinc-900 hover:after:w-full dark:text-zinc-300 dark:hover:text-white"
             >
               {l.label}
             </Link>
@@ -414,6 +418,7 @@ async function SiteFooter() {
           title={t.footer.product}
           links={[
             { href: "/tours", label: t.nav.tours },
+            { href: "/services", label: t.nav.services },
             { href: "/welcome", label: t.footer.discount },
             // Site-wide internal link to the "local help" search landing page.
             { href: "/local-help", label: t.footer.localHelp },

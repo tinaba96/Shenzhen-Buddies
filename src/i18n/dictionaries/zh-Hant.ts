@@ -98,6 +98,7 @@ export const zhHant: Dictionary = {
 
   nav: {
     tours: '體驗',
+    services: '商務服務',
     explore: '城區',
     gallery: '相簿',
     blog: '專欄',
@@ -143,6 +144,14 @@ export const zhHant: Dictionary = {
       featuredLabel: '最多人預約',
       allLink: '全部體驗',
       priceNote: '試營運期間{price}——夥伴的時間不收費，你吃的、搭的就按本地價自己付。',
+    },
+    services: {
+      kicker: '商務服務',
+      title: '來深圳是為了採購，不只是觀光？',
+      body: 'Bryan 是會說英語和普通話的本地人，可以陪你參觀工廠、到市場採購。去哪裏由你決定，發問、聽懂對方、講價，都交給 Bryan。',
+      priceNote: '每小時 US${rate} 起，按實際需要報價，毋須在網站上付款。',
+      englishNote: '服務詳情頁目前只有英文版。',
+      allLink: '查看商務服務',
     },
     districts: {
       kicker: '地圖',

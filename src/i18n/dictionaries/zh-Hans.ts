@@ -89,6 +89,7 @@ export const zhHans: Dictionary = {
 
   nav: {
     tours: '体验',
+    services: '商务服务',
     explore: '城区',
     gallery: '相册',
     blog: '专栏',
@@ -134,6 +135,14 @@ export const zhHans: Dictionary = {
       featuredLabel: '最多人预约',
       allLink: '全部体验',
       priceNote: '试运营期间{price}——伙伴的时间不收钱，你吃的、坐的都按本地价自己付。',
+    },
+    services: {
+      kicker: '商务服务',
+      title: '来深圳是为了采购，不只是观光？',
+      body: 'Bryan 是会说英语和普通话的本地人，可以陪你参观工厂、去市场采购。去哪里由你定，问问题、听懂对方、谈价格，都交给 Bryan。',
+      priceNote: '每小时 US${rate} 起，按具体需求报价，无需在网站上付款。',
+      englishNote: '服务详情页目前只有英文版。',
+      allLink: '查看商务服务',
     },
     districts: {
       kicker: '地图',

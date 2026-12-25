@@ -89,6 +89,7 @@ export const ja: Dictionary = {
 
   nav: {
     tours: '体験',
+    services: 'ビジネスサポート',
     explore: 'エリア',
     gallery: 'ギャラリー',
     blog: 'ジャーナル',
@@ -134,6 +135,14 @@ export const ja: Dictionary = {
       featuredLabel: '予約数No.1',
       allLink: 'すべての体験',
       priceNote: '今はバディの時間が{price}。食事や移動の費用は、その場で現地価格のままお支払いください。',
+    },
+    services: {
+      kicker: 'ビジネスサポート',
+      title: '観光ではなく、仕入れや工場訪問で深圳へ？',
+      body: '英語と中国語（普通話）を話す地元のBryanが、工場訪問や市場での仕入れに同行します。行き先を決めるのはあなた。質問や確認、価格交渉はBryanがお手伝いします。',
+      priceNote: '料金は1時間US${rate}から。ご依頼内容に合わせてお見積りします。サイト上でのお支払いはありません。',
+      englishNote: 'サービスの詳細ページは、現在英語のみです。',
+      allLink: 'ビジネスサポートを見る',
     },
     districts: {
       kicker: 'マップ',

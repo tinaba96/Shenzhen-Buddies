@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PackageCard } from '@/components/PackageCard'
+import { ServiceCard } from '@/components/ServiceCard'
 import { galleryItems } from '@/content/gallery'
 import { localizeGalleryItem } from '@/content/gallery-i18n'
 import { postHero } from '@/content/post-hero'
@@ -9,6 +10,7 @@ import {
   localizedOtherPackages,
 } from '@/content/packages-i18n'
 import { publishedPosts } from '@/content/posts'
+import { SERVICE_RATE_FROM_USD, services } from '@/content/services'
 import { hasPostTranslation, localizePosts } from '@/content/posts-i18n'
 import type { Dictionary } from '@/i18n'
 import { getI18n } from '@/i18n/server'
@@ -32,6 +34,7 @@ export default async function Home() {
       <Hero loggedIn={!!user} sep={LOCALE_META[locale].sep} t={t} />
       <Ticker locale={locale} />
       <Packages locale={locale} t={t} />
+      <BusinessServices locale={locale} t={t} />
       <Promise_ t={t} />
       <Districts locale={locale} t={t} />
       <HowItWorks t={t} />
@@ -319,6 +322,52 @@ async function Packages({ locale, t }: { locale: Locale; t: Dictionary }) {
             <span aria-hidden>→</span>
           </Link>
         </div>
+      </div>
+    </section>
+  )
+}
+
+// The Business Services teaser: the two service cards and a way into
+// /services. Kept short on purpose — the tours above are the main path. The
+// cards' copy is English only (src/content/services.ts), so on other locales
+// they are marked lang="en" and a line says the pages are in English.
+function BusinessServices({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const copy = t.home.services
+  const cardLang = locale === 'en' ? undefined : 'en'
+
+  return (
+    <section className="border-b border-zinc-200 dark:border-zinc-800">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div className="sb-rise flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+              {copy.kicker}
+            </p>
+            <h2 className="sb-display mt-3 text-4xl leading-tight sm:text-5xl">
+              {copy.title}
+            </h2>
+            <p className="mt-4 text-base text-zinc-600 dark:text-zinc-400">{copy.body}</p>
+            <p className="mt-3 text-sm text-zinc-500">
+              {copy.priceNote.replace('{rate}', String(SERVICE_RATE_FROM_USD))}
+            </p>
+            {cardLang && <p className="mt-1 text-sm text-zinc-500">{copy.englishNote}</p>}
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-900"
+          >
+            {copy.allLink}
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {services.map((s) => (
+            <li key={s.slug} className="sb-rise">
+              <ServiceCard service={s} lang={cardLang} headingLevel="h3" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

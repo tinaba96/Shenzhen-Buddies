@@ -6,8 +6,10 @@ import { useEffect, useState } from 'react'
 
 type Item = { href: string; label: string }
 
-// Mobile-only hamburger menu. Mirrors the desktop nav so every destination on
-// the PC header is reachable on small screens too. Hidden at md and up.
+// Hamburger menu for phones and tablets. Mirrors the desktop nav so every
+// destination on the PC header is reachable on small screens too. Hidden at xl
+// and up: below 1280px the full nav row (with the signed-in items) does not
+// fit on one line.
 export function MobileMenu({
   links,
   account,
@@ -38,7 +40,7 @@ export function MobileMenu({
   }, [open])
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-label={open ? labels.close : labels.open}

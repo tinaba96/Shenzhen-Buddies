@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import { packages } from '@/content/packages'
 import { publishedPosts } from '@/content/posts'
+import { services } from '@/content/services'
 import { siteUrl } from '@/lib/config'
 
 // Only routes that actually exist belong here. A sitemap entry pointing at a
@@ -24,6 +25,9 @@ const ROUTES: Array<{
   { path: '/explore', priority: 0.8, changeFrequency: 'weekly' },
   // The landing page for "local help in Shenzhen" searches.
   { path: '/local-help', priority: 0.8, changeFrequency: 'monthly' },
+  // Business services (factory visits, market sourcing). Individual services
+  // are appended below.
+  { path: '/services', priority: 0.7, changeFrequency: 'monthly' },
   // Only the bare path. `?loc=` variants canonicalise back to /gallery, so
   // listing them would submit duplicates of a page we already point at.
   { path: '/gallery', priority: 0.6, changeFrequency: 'weekly' },
@@ -63,6 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/tours/${pkg.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })),
+    // One entry per business service, no lastModified for the same reason.
+    ...services.map((service) => ({
+      url: `${base}/services/${service.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     })),
     // publishedPosts() already drops drafts, so a post under review never
     // reaches the sitemap. lastModified is the post's own date rather than the

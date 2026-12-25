@@ -112,6 +112,7 @@ export const en = {
 
   nav: {
     tours: 'Experiences',
+    services: 'Business Services',
     explore: 'Explore',
     gallery: 'Gallery',
     blog: 'Journal',
@@ -157,6 +158,16 @@ export const en = {
       featuredLabel: 'Most booked',
       allLink: 'All experiences',
       priceNote: '{price} during the pilot — your buddy’s time costs nothing, and what you eat or ride you pay at local prices.',
+    },
+    // The Business Services section, right after the packages. {rate} is
+    // SERVICE_RATE_FROM_USD from src/content/services.ts.
+    services: {
+      kicker: 'Business Services',
+      title: 'In Shenzhen to buy, not just to look?',
+      body: 'Factory visits and market sourcing with Bryan, a local who speaks English and Mandarin. You choose where to go; Bryan helps you ask the right questions, follow the answers and negotiate.',
+      priceNote: 'From US${rate} an hour, quoted per request. Nothing is paid on this website.',
+      englishNote: 'The service pages are in English for now.',
+      allLink: 'See business services',
     },
     districts: {
       kicker: 'The map',
