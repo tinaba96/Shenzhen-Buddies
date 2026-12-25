@@ -40,9 +40,15 @@ yarn-error.log*
 # vercel
 .vercel
 
-# local AI/dev-env state
+# local AI/dev-env state. .omc/ anywhere: agents started from a marketing
+# subfolder drop their session state (incl. full replay logs) there too.
 /.claude/
-/.omc/
+.omc/
+
+# python bytecode and render logs from the marketing build scripts
+__pycache__/
+*.pyc
+marketing/output/**/build.log
 
 # typescript
 *.tsbuildinfo

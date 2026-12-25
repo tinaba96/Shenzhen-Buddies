@@ -1,0 +1,62 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>02-trail-map</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{position:relative;-webkit-font-smoothing:antialiased;font-family:"Avenir Next","PingFang SC",sans-serif}
+.cn{font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.abs{position:absolute}
+.ic{flex:none;display:block}
+.safe{position:absolute;left:0;top:0;width:1080px;height:1080px;transform:scale(.940);transform-origin:50% 50%}
+
+body{background:#f6f4ef;color:#0f1512}
+.brand{left:64px;top:52px;font:800 25px "Avenir Next";letter-spacing:3px;text-transform:uppercase;color:#086b53;display:flex;align-items:center;gap:12px}
+.t1{left:62px;top:124px;font:800 50px/1 "Avenir Next";letter-spacing:-.5px;white-space:nowrap}
+.t2{left:58px;top:176px;font:900 138px/.920 "Avenir Next";letter-spacing:-4px;color:#0d8f6f}
+.tags{left:64px;top:452px;width:540px}
+.tags .en{font:700 25px "Avenir Next";white-space:nowrap}
+.tags .en i{font-style:normal;color:#d1533a;margin:0 9px}
+.tags .cn{font-size:20.500px;font-weight:500;margin-top:8px;color:#33423c;white-space:nowrap}
+.acts{left:64px;top:576px;display:flex;flex-direction:column;gap:11px}
+.act{display:flex;align-items:center;gap:13px;font:700 25px "Avenir Next";color:#0f1512}
+.act .ic{color:#fff;background:#0d8f6f;border-radius:12px;padding:8px;width:48px;height:48px}
+.act:nth-child(2) .ic{background:#d1533a}.act:nth-child(3) .ic{background:#b7791f}
+.act .cn{font-weight:500;color:#33423c;font-size:23px}
+.wel{left:432px;top:546px;width:164px;height:142px;border:3px dashed #b3402a;border-radius:50%;color:#b3402a;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);font:800 22px/1.120 "Avenir Next";text-align:center}
+.wel .cn{font-size:18px;margin-top:4px;font-weight:700}
+.cta{left:64px;top:832px;width:536px;background:#d1533a;color:#fff;border-radius:22px;padding:20px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 0 #9c3a27}
+.cta .l1{font:800 28px/1.100 "Avenir Next";white-space:nowrap}
+.cta .l1 b{font-weight:900;font-size:37px;margin-right:8px}
+.cta .cn{font-size:25px;font-weight:700;margin-top:5px;letter-spacing:1px}
+.panel{left:630px;top:48px;width:402px;height:900px;background:#086b53;border-radius:30px;color:#f6f4ef;overflow:hidden}
+.explore{left:0;right:0;top:36px;text-align:center;white-space:nowrap;font:700 23px/1.200 "Bradley Hand";color:#f6c453;transform:rotate(-3deg)}
+.trail{left:53px;top:160px;width:0;height:384px;border-left:4px dashed rgba(246,244,239,.550)}
+.wps{left:26px;top:118px;right:12px;display:flex;flex-direction:column;gap:46px}
+.wp{display:flex;gap:14px;align-items:center}
+.dot{width:58px;height:58px;border-radius:50%;background:#f6f4ef;color:#086b53;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 6px #086b53}
+.lb{font:600 17.500px "Avenir Next","PingFang SC";letter-spacing:.5px;color:#bfe8da}
+.mn{font:800 25px/1.250 "Avenir Next","PingFang SC";white-space:nowrap}
+.sb{font-size:18.500px;font-weight:500;color:#f0f8f5;white-space:nowrap}
+.park{left:0;right:0;bottom:22px;text-align:center;font:700 23px "Avenir Next";color:#f6f4ef}
+.park .cn{font-weight:600;margin-left:8px}
+</style></head><body><svg class="abs bg" style="left:0;top:0" width="1080" height="1080"><g fill="none" stroke="#0d8f6f" stroke-width="1.600" opacity=".170"><ellipse cx="250" cy="300" rx="60" ry="40" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="106" ry="74" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="152" ry="108" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="198" ry="142" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="244" ry="176" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="290" ry="210" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="336" ry="244" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="382" ry="278" transform="rotate(-18 250 300)"/><ellipse cx="250" cy="300" rx="428" ry="312" transform="rotate(-18 250 300)"/><ellipse cx="520" cy="840" rx="50" ry="36" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="96" ry="70" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="142" ry="104" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="188" ry="138" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="234" ry="172" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="280" ry="206" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="326" ry="240" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="372" ry="274" transform="rotate(12 520 840)"/><ellipse cx="520" cy="840" rx="418" ry="308" transform="rotate(12 520 840)"/></g></svg><div class='safe'><div class="abs brand"><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 2-3 7 9z"/><path d="M7.4 10.800l1.600 1.500 1.500-1.300"/></svg>Shenzhen Buddies</div>
+<div class="abs t1">International Friends</div>
+<div class="abs t2">Hiking<br>Meetup</div>
+<div class="abs tags"><div class="en">Good People<i>/</i>Great Views<i>/</i>New Friends</div><div class="cn">国际朋友一起徒步 · 结识新朋友 · 看见更美的深圳</div></div>
+<div class="abs acts"><div class="act"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 7.5l-2 5.5 3 3v5M10 13l-3 8M11.5 9l3.5 2.5h2.5M19 9v12"/></svg><span>Hiking</span><span class="cn">徒步</span></div><div class="act"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c.6-.2 1.300-.3 2-.3 2.8 0 5 2.2 5 5"/></svg><span>Make Friends</span><span class="cn">结识朋友</span></div><div class="act"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 2-3 7 9z"/><path d="M7.4 10.800l1.600 1.500 1.500-1.300"/></svg><span>Enjoy the View</span><span class="cn">欣赏美景</span></div></div>
+<div class="abs wel"><span>All are<br>welcome!</span><span class="cn">欢迎所有朋友！</span></div>
+<div class="abs cta"><svg class="ic" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><div><div class="l1"><b>DM US</b>for a reservation!</div><div class="cn">私信我们 预约名额！</div></div></div>
+<div class="abs panel">
+  <div class="abs explore">Let’s explore Shenzhen together! ♡</div>
+  <div class="abs trail"></div>
+  <div class="abs wps"><div class="wp"><div class="dot"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="tx"><div class="lb">Date / 日期</div><div class="mn">Sunday, Dec. 6</div><div class="sb cn">12月6日（周日）</div></div></div><div class="wp"><div class="dot"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="tx"><div class="lb">Time / 时间</div><div class="mn">9:00 AM – 12:00 PM</div><div class="sb cn">(Meet at 8:50 AM 集合时间)</div></div></div><div class="wp"><div class="dot"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="tx"><div class="lb">Location / 地点</div><div class="mn cn">莲花山公园</div><div class="sb cn">Lianhuashan Park, Shenzhen</div></div></div><div class="wp"><div class="dot"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v7"/></svg></div><div class="tx"><div class="lb">Temperature / 气温</div><div class="mn">20–25°C</div><div class="sb cn">Cool and comfortable 凉爽舒适</div></div></div></div>
+  <svg class="abs" style="left:0;bottom:0" width="402" height="256" viewBox="0 0 392 250">
+    <circle cx="300" cy="96" r="40" fill="#f6c453"/>
+    <path d="M0 170 L0 131 L40 131 L40 158 L40 125 L93 125 L93 158 L93 141 L103 87 L119 80 L123 74 L127 80 L143 87 L153 141 L153 145 L187 145 L197 158 L197 138 L236 138 L236 158 L236 152 L275 152 L275 158 L275 146 L325 146 L335 158 L335 137 L369 137 L369 158 L369 143 L401 143 L411 158 L392 170 Z" fill="#0d8f6f"/>
+    <path d="M0 170 C70 130 130 160 200 150 S330 120 392 150 V250 H0Z" fill="#3fae8c"/>
+    <path d="M0 200 C90 170 190 200 270 186 S350 180 392 190 V250 H0Z" fill="#0b5a46"/>
+  </svg>
+  <div class="abs park"><svg class="ic" style="display:inline-block;vertical-align:-4px;margin-right:6px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lianhuashan Park<span class="cn">莲花山公园</span></div>
+</div></div><div class="abs foot" style="left:0;right:0;bottom:0;height:100px;background:#0f1512;color:#f6f4ef;display:flex;align-items:center;justify-content:center;gap:30px;">
+  <div style="display:flex;align-items:center;gap:14px;font:700 30px 'Avenir Next';letter-spacing:.5px"><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 2-3 7 9z"/><path d="M7.4 10.800l1.600 1.500 1.500-1.300"/></svg><span>Shenzhen Buddies</span></div>
+  <div style="width:2px;height:46px;background:#f6f4ef;opacity:.35"></div>
+  <div style="font:500 20px/1.450 'Avenir Next';opacity:.95">More than a tour · A local friend in Shenzhen<br><span class="cn" style="font-size:19px">不只是旅行 · 你在深圳的本地朋友</span></div>
+</div></body></html>

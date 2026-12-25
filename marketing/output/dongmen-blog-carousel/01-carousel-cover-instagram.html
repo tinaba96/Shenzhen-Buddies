@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  META
+  format:   Instagram carousel — slide 1 of 4 (cover)
+  platform: Instagram feed carousel
+  spec:     1080 x 1350 (4:5). Screenshot the <body> at 1:1 (or 2x for 2160x2700).
+  colors:   Night #0f1512 · Warm off-white #f6f4ef · Amber #b7791f
+  photo:    REAL founder photo composited via relative reference —
+            ../../../public/gallery/dongmen-pagoda-street-night.webp
+            (not embedded as base64; open from within the repo so the relative
+            path resolves. No fabricated imagery anywhere.)
+  fonts:    system stack only (SF Pro / Helvetica Neue + ui-monospace) — fully offline-safe.
+  note:     delivery copy with absolute photo path lives at
+            /Users/takahiroinaba/Downloads/dongmen-carousel-1-cover.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dongmen Cover — Slide 1</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1080px; height: 1350px;
+    background: #0f1512;
+    overflow: hidden;
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    position: relative;
+  }
+  .photo {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1350px;
+    object-fit: cover;
+    object-position: 50% 65%; /* keep the crowd + lit rooflines; give up a little sky */
+    display: block;
+  }
+  /* legibility insurance only — sky is already near-black */
+  .scrim-right {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 42%, rgba(8, 11, 9, 0.38) 100%);
+  }
+  .scrim-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
+    background: linear-gradient(180deg, transparent, rgba(8, 11, 9, 0.62));
+  }
+  .hook {
+    position: absolute;
+    top: 348px; right: 76px;
+    width: 520px;
+    display: flex; flex-direction: column; align-items: flex-end;
+    text-align: right;
+  }
+  .kicker {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 25px; font-weight: 500;
+    letter-spacing: 0.22em;
+    color: #b7791f;
+    margin-bottom: 30px;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.8);
+  }
+  .line {
+    font-size: 68px; line-height: 1.07;
+    font-weight: 800; letter-spacing: -0.02em;
+    color: #f6f4ef;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.75);
+  }
+  .rule {
+    width: 64px; height: 3px;
+    background: #b7791f;
+    margin: 34px 4px 30px 0;
+  }
+  .punch { font-weight: 800; }
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 96px; padding: 0 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .handle {
+    font-size: 25px; letter-spacing: 0.06em;
+    color: rgba(246, 244, 239, 0.88);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+  }
+  .counter {
+    font-size: 25px; letter-spacing: 0.1em;
+    color: #b7791f;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+  }
+</style>
+</head>
+<body>
+  <img class="photo" alt="Dongmen pedestrian street at night — founder photo"
+       src="../../../public/gallery/dongmen-pagoda-street-night.webp">
+  <div class="scrim-right"></div>
+  <div class="scrim-bottom"></div>
+
+  <div class="hook">
+    <div class="kicker">DONGMEN &middot; OLD LUOHU<br>AFTER DARK</div>
+    <div class="line">Shenzhen is<br>40 years old.</div>
+    <div class="rule"></div>
+    <div class="line punch">This street<br>isn&rsquo;t.</div>
+  </div>
+
+  <div class="foot">
+    <span class="handle">@shenzhen_buddies</span>
+    <span class="counter">1/4 &rarr;</span>
+  </div>
+</body>
+</html>
