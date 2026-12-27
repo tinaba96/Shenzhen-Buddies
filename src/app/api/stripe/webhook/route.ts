@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
-        // Booking payments carry a booking_id; tips and donations (created in
+        // Booking payments carry a booking_id; tips, donations and deposits (created in
         // lib/support.ts) carry a `kind` instead and never touch the bookings
         // table — the Stripe dashboard is their ledger, this email their ping.
         // (The Premium subscription this endpoint once synced was removed;
@@ -46,7 +46,8 @@ export async function POST(request: NextRequest) {
           await markBookingPaid(session)
         } else if (
           session.metadata?.kind === 'tip' ||
-          session.metadata?.kind === 'donation'
+          session.metadata?.kind === 'donation' ||
+          session.metadata?.kind === 'deposit'
         ) {
           await notifySupportPayment(session)
         }
@@ -82,17 +83,18 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ received: true })
 }
 
-// A tip or donation came through — let the operators (and the guide, for a
-// tip) know. Purely informational: the money already moved, and there is no
-// database row to update.
+// A tip, donation or deposit came through — let the operators (and the guide,
+// for a tip) know. Purely informational: the money already moved, and there is
+// no database row to update.
 async function notifySupportPayment(session: Stripe.Checkout.Session) {
-  const kind = session.metadata?.kind as 'tip' | 'donation'
+  const kind = session.metadata?.kind as 'tip' | 'donation' | 'deposit'
   const amount =
     session.amount_total != null
       ? formatMoney(session.amount_total, session.currency ?? undefined)
       : 'an unknown amount'
   const from = session.customer_details?.email ?? 'someone (no email)'
-  const label = kind === 'tip' ? 'Tip' : 'Donation'
+  const label =
+    kind === 'tip' ? 'Tip' : kind === 'deposit' ? 'Deposit' : 'Donation'
 
   await sendEmail({
     to: adminEmails(),
@@ -102,6 +104,14 @@ async function notifySupportPayment(session: Stripe.Checkout.Session) {
       `From: ${from}`,
       session.metadata?.tip_booking_id
         ? `Booking: ${session.metadata.tip_booking_id}`
+        : '',
+      // What the tourist typed on /deposit, so the deposit can be matched to
+      // the trip it holds.
+      session.metadata?.deposit_name
+        ? `Name: ${session.metadata.deposit_name}`
+        : '',
+      session.metadata?.deposit_trip
+        ? `Trip: ${session.metadata.deposit_trip}`
         : '',
       '',
       'Details are in the Stripe dashboard (Payments).',

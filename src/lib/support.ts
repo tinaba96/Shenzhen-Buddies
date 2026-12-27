@@ -1,4 +1,5 @@
-// One-off "support" payments — tips after a tour and donations to the pilot.
+// One-off "support" payments — tips after a tour, donations to the pilot, and
+// the reservation deposit tourists pay from the unlisted /deposit link.
 // These ride the existing payment rails but deliberately never touch the
 // bookings table: the money is the record, in the Stripe or PayPal dashboard.
 // The Stripe webhook only recognises sessions carrying metadata.kind from here
@@ -14,7 +15,7 @@ import { notifyGuide } from '@/lib/notify'
 import { stripe } from '@/lib/stripe'
 import { CURRENCY, formatMoney } from '@/lib/booking'
 
-export type SupportKind = 'tip' | 'donation'
+export type SupportKind = 'tip' | 'donation' | 'deposit'
 
 // reference_id stamped on every PayPal support order so the capture routes can
 // tell a donation or tip order from a booking order (those carry the bare
@@ -44,11 +45,13 @@ export function parseSupportAmountCents(raw: string): number | null {
   return cents
 }
 
-// Create a Stripe Checkout session for a tip or donation and return its URL.
+// Create a Stripe Checkout session for a support payment and return its URL.
 // Throws on Stripe errors — callers redirect with a friendly message.
 export async function createSupportCheckout(params: {
-  kind: 'tip' | 'donation'
+  kind: SupportKind
   amountCents: number
+  // Defaults to the site currency (CAD); the deposit is charged in USD.
+  currency?: string
   productName: string
   successPath: string
   cancelPath: string
@@ -64,7 +67,7 @@ export async function createSupportCheckout(params: {
       {
         quantity: 1,
         price_data: {
-          currency: CURRENCY,
+          currency: params.currency ?? CURRENCY,
           unit_amount: params.amountCents,
           product_data: { name: params.productName },
         },
@@ -93,7 +96,12 @@ export async function notifySupportPaymentReceived(params: {
 }): Promise<void> {
   try {
     const amount = formatMoney(params.amountCents, params.currency)
-    const label = params.kind === 'tip' ? 'Tip' : 'Donation'
+    const label =
+      params.kind === 'tip'
+        ? 'Tip'
+        : params.kind === 'deposit'
+          ? 'Deposit'
+          : 'Donation'
     await sendEmail({
       to: adminEmails(),
       subject: `${label} received — ${amount}`,
