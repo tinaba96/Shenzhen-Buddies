@@ -124,18 +124,20 @@ function Hero({ t }: Copy) {
           </p>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/guide"
-            className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-900 shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:bg-zinc-100"
-          >
-            {t.primaryCta}
-          </Link>
+        {/* Browse first, book second: visitors from the social bios look at the
+            experiences before they send a request, so that button leads. */}
+        <div className="mt-9 flex w-full max-w-xs flex-col gap-3">
           <Link
             href="/tours"
+            className="rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-900 shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:bg-zinc-100"
+          >
+            {t.experiencesCta}
+          </Link>
+          <Link
+            href="/guide"
             className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold backdrop-blur transition hover:bg-white/20"
           >
-            {t.secondaryCta}
+            {t.bookCta}
           </Link>
         </div>
 

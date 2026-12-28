@@ -1218,8 +1218,8 @@ export const zhHant: Dictionary = {
     ticketFree: '免費',
     ticketNoCode: '毋須優惠碼',
     ticketNote: '不用信用卡、不收訂金、沒有付款步驟——選好日子就可以',
-    primaryCta: '免費預約一天 →',
-    secondaryCta: '看看有哪些體驗',
+    bookCta: '免費預約一天 →',
+    experiencesCta: '看看有哪些體驗',
     trust: ['2 或 3 小時行程免費', '不用信用卡，不收訂金', '電郵確認'],
     deal: {
       kicker: '試營運優惠',

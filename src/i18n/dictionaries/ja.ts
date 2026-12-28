@@ -1209,8 +1209,8 @@ export const ja: Dictionary = {
     ticketFree: '無料',
     ticketNoCode: 'クーポンコード不要',
     ticketNote: 'カード登録も前金も決済もなし。日にちを選ぶだけ',
-    primaryCta: '無料で予約する →',
-    secondaryCta: '体験一覧を見る',
+    bookCta: '無料で予約する →',
+    experiencesCta: '体験一覧を見る',
     trust: ['2時間か3時間のツアーが無料', 'カード・前金なし', 'メールで予約確定'],
     deal: {
       kicker: 'パイロット期間の特典',

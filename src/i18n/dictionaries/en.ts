@@ -1288,8 +1288,8 @@ export const en = {
     ticketFree: 'FREE',
     ticketNoCode: 'no code needed',
     ticketNote: 'No card, no deposit, no checkout — just pick a day',
-    primaryCta: 'Book my free day →',
-    secondaryCta: 'See the experiences',
+    bookCta: 'Book my free day →',
+    experiencesCta: 'See the experiences',
     trust: ['Free 2 or 3 hour tours', 'No card, no deposit', 'Confirmed by email'],
     deal: {
       kicker: 'The pilot deal',

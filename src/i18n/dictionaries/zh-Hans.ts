@@ -1209,8 +1209,8 @@ export const zhHans: Dictionary = {
     ticketFree: '免费',
     ticketNoCode: '无需优惠码',
     ticketNote: '不用绑卡，不交订金，也没有付款环节——选好日子就行',
-    primaryCta: '免费约一天 →',
-    secondaryCta: '看看有哪些体验',
+    bookCta: '免费约一天 →',
+    experiencesCta: '看看有哪些体验',
     trust: ['两小时或三小时的行程免费', '不绑卡，不交订金', '邮件确认'],
     deal: {
       kicker: '试运营福利',
