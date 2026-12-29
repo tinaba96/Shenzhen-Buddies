@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from '@/lib/config'
 
 import type { PrivacyCopy } from '.'
 
-const LAST_UPDATED = 'October 2026'
+const LAST_UPDATED = 'December 2026'
 
 export const privacyEn: PrivacyCopy = {
   seo: {

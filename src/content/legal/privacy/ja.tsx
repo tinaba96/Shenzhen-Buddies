@@ -19,7 +19,7 @@ export const privacyJa: PrivacyCopy = {
       何を集め、なぜ集め、誰が見られるのか。そして、あなたに何ができるのか。わかりにくい仕掛けも、難しい法律用語もありません。
     </>
   ),
-  lastUpdated: <>最終更新：2026年10月</>,
+  lastUpdated: <>最終更新：2026年12月</>,
   onThisPage: <>このページの内容</>,
   pilotNotice: (
     <>

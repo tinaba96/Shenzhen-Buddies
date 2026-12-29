@@ -16,7 +16,7 @@ export const privacyZhHant: PrivacyCopy = {
       我們收集甚麼、為何收集、誰可以看到，以及你可以怎樣處理。不設陷阱，不講艱澀的法律術語。
     </>
   ),
-  lastUpdated: <>最後更新：2026年10月</>,
+  lastUpdated: <>最後更新：2026年12月</>,
   onThisPage: <>本頁內容</>,
   pilotNotice: (
     <>
