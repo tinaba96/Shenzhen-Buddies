@@ -250,8 +250,9 @@ export const en = {
     },
     testimonials: {
       kicker: 'Reviews',
-      title: 'No reviews yet — we only just opened.',
-      body: 'Every review on this site will come from a completed booking. We do not write them ourselves and we do not buy them. Book a day during the pilot, and the first words here could be yours — good or bad.',
+      title: 'What travelers say.',
+      body: 'Every review on this site comes from a real person who spent real time with a buddy. These are the latest, in their own words.',
+      cta: 'Read all reviews',
     },
     journal: {
       kicker: 'The journal',
@@ -972,7 +973,7 @@ export const en = {
     // Japanese, which are counted by character) in src/lib/review-length.
     wordsHint: '(optional, 5–50 words)',
     placeholder: 'What stood out — good or bad?',
-    note: "Tapping a thumb saves your review. Honest reviews — good or bad — are published on {name}'s profile.",
+    note: "Tapping a thumb saves your review. Honest reviews — good or bad — are published on {name}'s profile and may appear elsewhere on our site.",
     tipTitle: 'Want to leave {name} a tip?',
     tipBody: 'Totally optional — the tour stays free either way. 100% goes to {name}.',
     errors: {
@@ -1020,7 +1021,7 @@ export const en = {
     ],
     pending: 'Posting…',
     submit: 'Post review',
-    consent: "Your review, name and photo are published on your guide's profile. By posting, you agree to our Terms and Privacy Policy.",
+    consent: "Your review, name and photo are published on your guide's profile and may appear elsewhere on our site. By posting, you agree to our Terms and Privacy Policy.",
     thanks: 'Thank you — your review is posted!',
     live: "It's now on {name}'s profile.",
     checkEmail: "Your review is live. We've emailed you a link to confirm your address — open it to finish setting up your account.",
@@ -1345,11 +1346,6 @@ export const en = {
           body: 'No payment means nothing to refund. If we can’t confirm your day, we tell you straight away and you’ve lost nothing.',
         },
       ],
-    },
-    honest: {
-      kicker: 'The honest part',
-      title: 'No reviews yet.',
-      body: "We only just opened, and reviews here will only ever come from real, completed bookings — we don't write our own. Book a day and be the first to say how it actually went.",
     },
     faq: {
       kicker: 'Good to know',

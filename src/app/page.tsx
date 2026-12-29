@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PackageCard } from '@/components/PackageCard'
+import { ReviewCards } from '@/components/ReviewCards'
 import { ServiceCard } from '@/components/ServiceCard'
 import { galleryItems } from '@/content/gallery'
 import { localizeGalleryItem } from '@/content/gallery-i18n'
@@ -16,6 +17,7 @@ import type { Dictionary } from '@/i18n'
 import { getI18n } from '@/i18n/server'
 import { FREE_TOURS } from '@/lib/booking'
 import { isSingleGuideMode } from '@/lib/config'
+import { latestReviews } from '@/lib/latest-reviews'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { LOCALE_META, type Locale } from '@/i18n/config'
 import { HeroImage } from '@/components/HeroImage'
@@ -708,15 +710,14 @@ function AudienceCard({
   )
 }
 
-// No reviews exist yet, and this section says so instead of inventing any.
-// The three quotes that used to sit here were invented for the mockup, with
-// placeholder faces from pravatar.cc — fabricated social proof on a site whose
-// whole pitch is honesty. The empty state is the trust signal until real
-// completed bookings produce real quotes; the cards come back with those.
-function Testimonials({ t }: { t: Dictionary }) {
+// Real reviews from the database, newest first — never invented quotes. With
+// none to show, the section is left out.
+async function Testimonials({ t }: { t: Dictionary }) {
+  const reviews = await latestReviews()
+  if (reviews.length === 0) return null
   return (
     <section className="border-b border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-950/30">
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
           {t.home.testimonials.kicker}
         </p>
@@ -726,6 +727,7 @@ function Testimonials({ t }: { t: Dictionary }) {
         <p className="mx-auto mt-4 max-w-xl text-base text-zinc-600 dark:text-zinc-400">
           {t.home.testimonials.body}
         </p>
+        <ReviewCards reviews={reviews} />
       </div>
     </section>
   )

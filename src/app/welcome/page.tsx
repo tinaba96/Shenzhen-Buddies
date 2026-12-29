@@ -2,8 +2,10 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { DEFAULT_OG_IMAGE } from '@/lib/config'
 import { HeroImage } from '@/components/HeroImage'
+import { ReviewCards } from '@/components/ReviewCards'
 import type { Dictionary } from '@/i18n'
 import { getI18n } from '@/i18n/server'
+import { latestReviews } from '@/lib/latest-reviews'
 
 // This URL is pasted into Instagram/X/Threads bios, so it stays put — but the
 // offer on it moved with the free pilot: no promo code, the whole tour is
@@ -51,7 +53,7 @@ export default async function WelcomePage() {
       <DealStrip t={copy} />
       <HowItWorks t={copy} />
       <Why t={copy} />
-      <Testimonials t={copy} />
+      <Testimonials t={t.home.testimonials} />
       <Faq t={copy} />
       <FinalCta t={copy} />
     </main>
@@ -370,24 +372,25 @@ function WhyIcon({ name }: { name: 'people' | 'tag' | 'shield' }) {
 
 /* ---------------------------- Testimonials ----------------------------- */
 
-// No fabricated reviews. The quote cards that used to sit here were invented
-// for the mockup with pravatar.cc placeholder faces; on a promo page pasted
-// into Instagram bios, fake social proof is the fastest way to look like a
-// scam. Saying "no reviews yet" out loud is the more convincing pitch, and
-// real quotes replace this block once real bookings produce them.
-function Testimonials({ t }: Copy) {
+// Real reviews from the database, newest first — on a page pasted into
+// Instagram bios, invented quotes are the fastest way to look like a scam.
+// Same words as the homepage section; with no reviews it is left out.
+async function Testimonials({ t }: { t: Dictionary['home']['testimonials'] }) {
+  const reviews = await latestReviews()
+  if (reviews.length === 0) return null
   return (
     <section className="border-b border-zinc-200 dark:border-zinc-800">
-      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+      <div className="mx-auto max-w-5xl px-6 py-24 text-center">
         <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
-          {t.honest.kicker}
+          {t.kicker}
         </p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-          {t.honest.title}
+          {t.title}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-zinc-600 dark:text-zinc-400">
-          {t.honest.body}
+          {t.body}
         </p>
+        <ReviewCards reviews={reviews} />
       </div>
     </section>
   )
