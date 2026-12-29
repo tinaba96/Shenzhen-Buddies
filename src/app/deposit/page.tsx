@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { DEPOSIT_SAFETY_TEXT } from '@/lib/deposit-agreement'
 import { startDepositCheckout } from './actions'
 
 // The US$5 trip reservation deposit, for tourists who have agreed a trip with
@@ -14,9 +15,27 @@ export const metadata: Metadata = {
 const input =
   'mt-1 block w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950'
 
+const checkbox =
+  'mt-1 h-4 w-4 shrink-0 rounded border-zinc-400 accent-zinc-900 dark:accent-white'
+
+// A new tab, so reading a policy does not lose what is typed in the form.
+function PolicyLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener"
+      className="underline underline-offset-2"
+    >
+      {children}
+    </Link>
+  )
+}
+
 // ./actions redirects with one of these codes.
 const ERRORS: Record<string, string> = {
   name: 'Please tell us your name, so we can match the deposit to your trip.',
+  agree: 'Please tick both boxes to continue. Nothing was charged.',
   long: 'One of the fields is a bit too long.',
   setup: 'Card payments are not available right now. Please message us and we will sort it out.',
   checkout:
@@ -72,7 +91,7 @@ export default async function DepositPage({ searchParams }: Props) {
               </li>
               <li>
                 <span className="font-medium">Refunded in full</span> if you
-                cancel 24 hours or more before the trip.
+                cancel 24 hours or more before the trip starts (Shenzhen time).
               </li>
               <li>
                 <span className="font-medium">Not refunded</span> if you cancel
@@ -103,6 +122,26 @@ export default async function DepositPage({ searchParams }: Props) {
                 />
               </label>
 
+              <fieldset className="space-y-4 rounded-xl border border-zinc-200 px-4 py-4 text-sm leading-relaxed dark:border-zinc-800">
+                <legend className="px-1 font-medium">Before you pay</legend>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" name="agree_terms" value="yes" required className={checkbox} />
+                  <span>
+                    I agree to the{' '}
+                    <PolicyLink href="/terms">Terms of Service</PolicyLink>, the{' '}
+                    <PolicyLink href="/privacy">Privacy Policy</PolicyLink>, the{' '}
+                    <PolicyLink href="/cancellation">
+                      Cancellation &amp; Refund Policy
+                    </PolicyLink>{' '}
+                    and the deposit refund rules above.
+                  </span>
+                </label>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" name="agree_safety" value="yes" required className={checkbox} />
+                  <span>{DEPOSIT_SAFETY_TEXT}</span>
+                </label>
+              </fieldset>
+
               {errorText && (
                 <p
                   role="alert"
@@ -120,11 +159,7 @@ export default async function DepositPage({ searchParams }: Props) {
                   Continue to payment — US$5
                 </button>
                 <p className="mt-3 text-center text-xs leading-relaxed text-zinc-500">
-                  Card details go to Stripe, never to us. See our{' '}
-                  <Link href="/privacy" className="underline underline-offset-2">
-                    Privacy policy
-                  </Link>
-                  .
+                  Card details go to Stripe, never to us.
                 </p>
               </div>
             </form>

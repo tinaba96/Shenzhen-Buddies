@@ -67,6 +67,9 @@ export const privacyZhHant: PrivacyCopy = {
             <strong>瀏覽器識別資料（用戶代理）</strong>，作為你同意的證明。
           </li>
           <li>
+            <strong>預約訂金</strong>——你填寫的姓名和行程資料、付款金額，以及你同意條款的時間和條款版本。這些資料會與付款紀錄一併保存在 Stripe，並以電郵傳送給我們的團隊。
+          </li>
+          <li>
             <strong>基本技術數據</strong>——瀏覽器類型、根據 IP
             推斷的大概地區，以及標準伺服器日誌。
           </li>

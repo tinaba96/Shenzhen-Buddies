@@ -113,6 +113,9 @@ async function notifySupportPayment(session: Stripe.Checkout.Session) {
       session.metadata?.deposit_trip
         ? `Trip: ${session.metadata.deposit_trip}`
         : '',
+      session.metadata?.agreed_at
+        ? `Agreed to the terms, refund rules and safety statement: ${session.metadata.agreed_at} (policies ${session.metadata.agreed_policy_version}, deposit page ${session.metadata.agreed_deposit_version})`
+        : '',
       '',
       'Details are in the Stripe dashboard (Payments).',
     ]

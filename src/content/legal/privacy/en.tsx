@@ -77,6 +77,12 @@ export const privacyEn: PrivacyCopy = {
             <strong>browser (user-agent)</strong>, as proof of agreement.
           </li>
           <li>
+            <strong>Reservation deposits</strong> — the name and trip details
+            you enter, the amount paid, and when and to which version of our
+            terms you agreed. These are stored with your payment in Stripe
+            and emailed to our team.
+          </li>
+          <li>
             <strong>Basic technical data</strong> — browser type,
             approximate region from IP, standard server logs.
           </li>

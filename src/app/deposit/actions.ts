@@ -1,6 +1,8 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { DEPOSIT_AGREEMENT_VERSION } from '@/lib/deposit-agreement'
+import { POLICY_VERSION } from '@/lib/policy'
 import { createSupportCheckout, supportConfigured } from '@/lib/support'
 
 // The reservation deposit is a fixed US$5, whatever the site currency is.
@@ -21,6 +23,14 @@ export async function startDepositCheckout(formData: FormData) {
   // Stripe caps metadata values at 500 characters.
   if (name.length > 80 || trip.length > 200) redirect('/deposit?error=long')
 
+  // The browser requires both boxes too; this stops a request that skips it.
+  if (
+    formData.get('agree_terms') !== 'yes' ||
+    formData.get('agree_safety') !== 'yes'
+  ) {
+    redirect('/deposit?error=agree')
+  }
+
   let checkoutUrl: string
   try {
     checkoutUrl = await createSupportCheckout({
@@ -30,7 +40,14 @@ export async function startDepositCheckout(formData: FormData) {
       productName: 'Trip reservation deposit — Shenzhen Buddies',
       successPath: '/deposit?paid=1',
       cancelPath: '/deposit',
-      metadata: { deposit_name: name, ...(trip ? { deposit_trip: trip } : {}) },
+      metadata: {
+        deposit_name: name,
+        ...(trip ? { deposit_trip: trip } : {}),
+        // Proof of agreement, kept with the payment in Stripe.
+        agreed_at: new Date().toISOString(),
+        agreed_policy_version: POLICY_VERSION,
+        agreed_deposit_version: DEPOSIT_AGREEMENT_VERSION,
+      },
     })
   } catch (err) {
     console.error('Deposit checkout creation failed:', err)

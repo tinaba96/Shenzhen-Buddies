@@ -156,7 +156,37 @@ export const cancellationEn: CancellationCopy = {
       ),
     },
     {
-      title: '9. Questions',
+      title: '9. Reservation deposits',
+      body: (
+        <>
+          <p>
+            If we ask you to pay a reservation deposit, sections 1–4, 6 and 8
+            do not apply to it. These rules apply instead:
+          </p>
+          <ul className="ml-5 list-disc space-y-1">
+            <li>
+              if we can&apos;t confirm your day, or we or your guide cancel:{' '}
+              <strong>full refund</strong>;
+            </li>
+            <li>
+              if you cancel 24 hours or more before the scheduled start time
+              (Shenzhen time, UTC+8): <strong>full refund</strong>;
+            </li>
+            <li>
+              if you cancel less than 24 hours before, or don&apos;t show up:{' '}
+              <strong>no refund</strong>.
+            </li>
+          </ul>
+          <p>
+            Deposits are charged and refunded in the currency shown on the
+            deposit page. To cancel, email us at <MailLink /> or message us
+            where you arranged the trip.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: '10. Questions',
       body: (
         <p>
           If anything about a cancellation or refund seems wrong, contact us

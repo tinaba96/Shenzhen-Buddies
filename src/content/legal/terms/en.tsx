@@ -101,7 +101,8 @@ export const termsEn: TermsCopy = {
             <strong>Free pilot:</strong> during our pilot period, tours are
             offered at no charge and no payment is collected at booking.
             The payment terms below apply only when a price is shown and
-            charged.
+            charged. If we arrange a trip with you directly, we may ask for
+            a small reservation deposit, shown before you pay.
           </li>
           <li>
             Tours are priced at a flat hourly rate, shown at checkout, in{' '}
@@ -140,7 +141,8 @@ export const termsEn: TermsCopy = {
           , which forms part of these Terms. In summary: before a booking is
           confirmed you may cancel for a full refund; after confirmation,
           refunds are 100% with 72+ hours&apos; notice, 90% between 72 and
-          24 hours, and 20% within 24 hours of the tour.
+          24 hours, and 20% within 24 hours of the tour. A reservation deposit
+          follows its own refund rules, set out in that policy.
         </p>
       ),
     },

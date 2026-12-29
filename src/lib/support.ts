@@ -59,6 +59,7 @@ export async function createSupportCheckout(params: {
   // Extra metadata (e.g. tip_booking_id) for the Stripe dashboard record.
   metadata?: Record<string, string>
 }): Promise<string> {
+  const metadata = { kind: params.kind, ...(params.metadata ?? {}) }
   const session = await stripe().checkout.sessions.create({
     mode: 'payment',
     payment_method_types: ['card', 'link'],
@@ -73,7 +74,10 @@ export async function createSupportCheckout(params: {
         },
       },
     ],
-    metadata: { kind: params.kind, ...(params.metadata ?? {}) },
+    metadata,
+    // Session metadata does not carry over to the payment, which is what the
+    // dashboard lists and a dispute is argued from.
+    payment_intent_data: { metadata },
     success_url: `${siteUrl()}${params.successPath}`,
     cancel_url: `${siteUrl()}${params.cancelPath}`,
   })

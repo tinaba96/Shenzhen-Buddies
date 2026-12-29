@@ -67,6 +67,9 @@ export const privacyZhHans: PrivacyCopy = {
             <strong>浏览器标识（用户代理）</strong>，作为你同意的证明。
           </li>
           <li>
+            <strong>预约订金</strong>——你填写的姓名和行程信息、支付金额，以及你同意条款的时间和条款版本。这些信息会与付款记录一起保存在 Stripe，并通过邮件发送给我们的团队。
+          </li>
+          <li>
             <strong>基本技术数据</strong>——浏览器类型、根据 IP
             推断的大致地区、标准服务器日志。
           </li>

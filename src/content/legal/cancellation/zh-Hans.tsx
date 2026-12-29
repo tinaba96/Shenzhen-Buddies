@@ -139,7 +139,32 @@ export const cancellationZhHans: CancellationCopy = {
       ),
     },
     {
-      title: '9. 有疑问？',
+      title: '9. 预约订金',
+      body: (
+        <>
+          <p>
+            如果我们请你支付预约订金，上文第 1–4、6、8 节不适用于订金，订金按以下规则处理：
+          </p>
+          <ul className="ml-5 list-disc space-y-1">
+            <li>
+              我们无法确认你选的日期，或者我们或向导取消行程：<strong>全额退款</strong>；
+            </li>
+            <li>
+              你在约定开始时间（深圳时间，UTC+8）前 24 小时或以上取消：<strong>全额退款</strong>；
+            </li>
+            <li>
+              你在开始前不到 24 小时取消，或没有到场：<strong>不予退款</strong>。
+            </li>
+          </ul>
+          <p>
+            订金的收取和退款均以付款页面显示的币种为准。如需取消，请发邮件至 <MailLink />
+            ，或通过你约行程时用的联系方式告诉我们。
+          </p>
+        </>
+      ),
+    },
+    {
+      title: '10. 有疑问？',
       body: (
         <p>
           如果你觉得取消或退款有任何不对的地方，请发邮件至 <MailLink />
