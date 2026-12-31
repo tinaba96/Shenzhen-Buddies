@@ -93,8 +93,8 @@ export const termsZhHant: TermsCopy = {
             <strong>申請</strong>。
           </li>
           <li>
-            付款由 <strong>Stripe</strong> 處理。付款即表示你同意 Stripe
-            的條款。我們不會儲存完整的付款卡資料。
+            付款由 <strong>Stripe</strong> 或 <strong>PayPal</strong>{' '}
+            處理。付款即表示你同意所用付款服務商的條款。我們不會儲存完整的付款卡資料。
           </li>
           <li>
             如提供優惠碼，優惠碼會於結賬時使用，並受我們訂立的任何限制約束。折扣不可兌換現金。
@@ -178,7 +178,7 @@ export const termsZhHant: TermsCopy = {
       body: (
         <p>
           我們依靠第三方營運本服務，包括
-          Stripe（付款）、Supabase（數據及身份驗證）以及電郵服務供應商。你使用相關功能時，或須同時遵守該第三方本身的條款及私隱做法。我們不會為第三方服務負責。
+          Stripe 及 PayPal（付款）、Supabase（數據及身份驗證）以及電郵服務供應商。你使用相關功能時，或須同時遵守該第三方本身的條款及私隱做法。我們不會為第三方服務負責。
         </p>
       ),
     },

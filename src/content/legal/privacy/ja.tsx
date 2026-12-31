@@ -52,7 +52,7 @@ export const privacyJa: PrivacyCopy = {
             <strong>レビュー</strong>：メッセージをやり取りしたあとに付ける星の数と感想。
           </li>
           <li>
-            <strong>予約</strong>：予約した日時、書き添えたメモ、支払額、通貨、Stripeのチェックアウトと支払いのIDおよびステータス。カード番号はStripeが保管し、当社には届きません。
+            <strong>予約</strong>：予約した日時、書き添えたメモ、支払額、通貨、StripeまたはPayPalの支払いIDとステータス。カード番号は決済サービスが保管し、当社には届きません。
           </li>
           <li>
             <strong>同意と監査の記録</strong>：予約の際、あなたが当社の
@@ -63,7 +63,7 @@ export const privacyJa: PrivacyCopy = {
             に同意したこと、ポリシーのバージョン、あなたの<strong>IPアドレス</strong>と<strong>ブラウザ情報（ユーザーエージェント）</strong>を、同意の証拠として記録します。
           </li>
           <li>
-            <strong>予約デポジット</strong>：入力されたお名前と旅行の予定、支払額、規約に同意した日時とそのバージョン。これらは支払い情報とともにStripeに保存され、当社の担当者にもメールで届きます。
+            <strong>予約デポジット</strong>：入力されたお名前と旅行の予定、支払額、規約に同意した日時とそのバージョン。これらは支払い情報とともにStripeまたはPayPalに保存され、当社の担当者にもメールで届きます。
           </li>
           <li>
             <strong>基本的な技術データ</strong>：ブラウザの種類、IPから推定されるおおよその地域、標準的なサーバーログ。
@@ -78,7 +78,7 @@ export const privacyJa: PrivacyCopy = {
           <ul className="ml-5 list-disc space-y-2">
             <li>趣味の合いそうなバディとあなたをマッチングするため。</li>
             <li>ほかのユーザーとのメッセージのやり取りや、レビューを書いたり受けたりできるようにするため。</li>
-            <li>予約を受け付け、Stripeを通じて支払いと返金を処理するため。</li>
+            <li>予約を受け付け、StripeまたはPayPalを通じて支払いと返金を処理するため。</li>
             <li>あなたが利用規約とキャンセルポリシーに同意したことの監査記録を残すため（予約契約の法的根拠となります）。</li>
             <li>安全に関する報告を調査し、悪用や詐欺からユーザーを守るため。</li>
           </ul>
@@ -123,9 +123,21 @@ export const privacyJa: PrivacyCopy = {
             <strong>Vercel</strong>：アプリのホスティングとエッジ配信。
           </li>
           <li>
-            <strong>Stripe</strong>：予約の支払いと返金。カード情報はすべてStripeが取り扱います。（
+            <strong>Stripe</strong>：予約の支払いと返金。Stripeでのお支払いに使われたカード情報は、Stripeが取り扱います。（
             <a
               href="https://stripe.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              プライバシーポリシー
+            </a>
+            ）
+          </li>
+          <li>
+            <strong>PayPal</strong>：PayPalでのお支払いを選んだ場合の決済と返金。（
+            <a
+              href="https://www.paypal.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"

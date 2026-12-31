@@ -1,7 +1,7 @@
 // Server-side PayPal REST client (Orders v2). Sandbox vs live is chosen by
 // PAYPAL_ENV. Only the secret-bearing calls live here; the browser only ever
-// sees NEXT_PUBLIC_PAYPAL_CLIENT_ID. Used for booking payments and for
-// donations (/donate) as an alternative to Stripe (WeChat/PayPal aren't
+// sees NEXT_PUBLIC_PAYPAL_CLIENT_ID. Used for booking payments,
+// donations (/donate), tips and the /deposit reservation deposit as an alternative to Stripe (WeChat/PayPal aren't
 // available on our Stripe account).
 
 const LIVE_BASE = 'https://api-m.paypal.com'
@@ -50,8 +50,16 @@ export async function createPaypalOrder(params: {
   currency: string
   referenceId: string
   description: string
+  // Shown to the buyer as the item paid for (max 127 characters).
+  itemName?: string
+  // Our own note, kept on the PayPal transaction (max 127 characters).
+  customId?: string
 }): Promise<PaypalOrder> {
   const token = await accessToken()
+  const money = {
+    currency_code: params.currency.toUpperCase(),
+    value: toAmount(params.amountCents),
+  }
   const res = await fetch(`${paypalBase()}/v2/checkout/orders`, {
     method: 'POST',
     headers: {
@@ -64,10 +72,22 @@ export async function createPaypalOrder(params: {
         {
           reference_id: params.referenceId,
           description: params.description.slice(0, 127),
-          amount: {
-            currency_code: params.currency.toUpperCase(),
-            value: toAmount(params.amountCents),
-          },
+          ...(params.customId ? { custom_id: params.customId.slice(0, 127) } : {}),
+          // PayPal requires the breakdown once an item is listed.
+          amount: params.itemName
+            ? { ...money, breakdown: { item_total: money } }
+            : money,
+          ...(params.itemName
+            ? {
+                items: [
+                  {
+                    name: params.itemName.slice(0, 127),
+                    quantity: '1',
+                    unit_amount: money,
+                  },
+                ],
+              }
+            : {}),
         },
       ],
     }),
@@ -84,6 +104,9 @@ export type PaypalOrderDetails = {
   referenceId: string | null
   amountCents: number
   currency: string
+  description: string | null
+  itemName: string | null
+  customId: string | null
 }
 
 // Look an order up without changing it. The donation capture route uses this
@@ -104,6 +127,9 @@ export async function getPaypalOrder(orderId: string): Promise<PaypalOrderDetail
     status: string
     purchase_units?: Array<{
       reference_id?: string
+      description?: string
+      custom_id?: string
+      items?: Array<{ name?: string }>
       amount?: { value: string; currency_code: string }
     }>
   }
@@ -116,6 +142,9 @@ export async function getPaypalOrder(orderId: string): Promise<PaypalOrderDetail
       ? Math.round(parseFloat(unit.amount.value) * 100)
       : 0,
     currency: unit?.amount?.currency_code?.toLowerCase() ?? 'cad',
+    description: unit?.description ?? null,
+    itemName: unit?.items?.[0]?.name ?? null,
+    customId: unit?.custom_id ?? null,
   }
 }
 

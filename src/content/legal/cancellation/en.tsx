@@ -107,8 +107,8 @@ export const cancellationEn: CancellationCopy = {
       title: '5. How refunds are issued',
       body: (
         <p>
-          Refunds are returned to your original payment method through our
-          payment processor, Stripe. Depending on your bank or card issuer,
+          Refunds are returned to your original payment method through the
+          processor you paid with, Stripe or PayPal. Depending on your bank or card issuer,
           it typically takes <strong>5–10 business days</strong> for the
           refund to appear on your statement. Refund amounts are calculated
           from the amount you actually paid (after any promo code).
@@ -169,11 +169,11 @@ export const cancellationEn: CancellationCopy = {
               <strong>full refund</strong>;
             </li>
             <li>
-              if you cancel 24 hours or more before the scheduled start time
+              if you cancel 48 hours or more before the scheduled start time
               (Shenzhen time, UTC+8): <strong>full refund</strong>;
             </li>
             <li>
-              if you cancel less than 24 hours before, or don&apos;t show up:{' '}
+              if you cancel less than 48 hours before, or don&apos;t show up:{' '}
               <strong>no refund</strong>.
             </li>
           </ul>

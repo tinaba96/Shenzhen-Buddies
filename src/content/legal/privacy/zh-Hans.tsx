@@ -54,8 +54,8 @@ export const privacyZhHans: PrivacyCopy = {
           </li>
           <li>
             <strong>预约</strong>
-            ——你预约的日期和时间、你添加的备注、支付金额、币种，以及 Stripe
-            结账和付款的编号与状态。银行卡号只保存在 Stripe。
+            ——你预约的日期和时间、你添加的备注、支付金额、币种，以及 Stripe 或 PayPal
+            付款的编号与状态。银行卡号只保存在支付服务商处。
           </li>
           <li>
             <strong>同意与审计记录</strong>——你预约时，我们会记录你已同意我们的
@@ -67,7 +67,7 @@ export const privacyZhHans: PrivacyCopy = {
             <strong>浏览器标识（用户代理）</strong>，作为你同意的证明。
           </li>
           <li>
-            <strong>预约订金</strong>——你填写的姓名和行程信息、支付金额，以及你同意条款的时间和条款版本。这些信息会与付款记录一起保存在 Stripe，并通过邮件发送给我们的团队。
+            <strong>预约订金</strong>——你填写的姓名和行程信息、支付金额，以及你同意条款的时间和条款版本。这些信息会与付款记录一起保存在 Stripe 或 PayPal，并通过邮件发送给我们的团队。
           </li>
           <li>
             <strong>基本技术数据</strong>——浏览器类型、根据 IP
@@ -83,7 +83,7 @@ export const privacyZhHans: PrivacyCopy = {
           <ul className="ml-5 list-disc space-y-2">
             <li>为你匹配兴趣相投的伙伴。</li>
             <li>让你可以给其他用户发消息、评价他们，也接受他们的评价。</li>
-            <li>接受预约，并通过 Stripe 处理付款和退款。</li>
+            <li>接受预约，并通过 Stripe 或 PayPal 处理付款和退款。</li>
             <li>
               保留你已同意我们服务条款和取消政策的审计记录（这是预约合同的法律依据之一）。
             </li>
@@ -133,10 +133,22 @@ export const privacyZhHans: PrivacyCopy = {
             <strong>Vercel</strong>——应用托管和边缘分发。
           </li>
           <li>
-            <strong>Stripe</strong>——预约付款和退款。所有支付卡数据都由 Stripe
+            <strong>Stripe</strong>——预约付款和退款。通过 Stripe 付款时，支付卡数据由 Stripe
             处理。（
             <a
               href="https://stripe.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              隐私政策
+            </a>
+            ）
+          </li>
+          <li>
+            <strong>PayPal</strong>——如果你选择用 PayPal 付款，由其处理付款和退款。（
+            <a
+              href="https://www.paypal.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"

@@ -93,8 +93,8 @@ export const termsZhHans: TermsCopy = {
             <strong>申请</strong>。
           </li>
           <li>
-            付款由 <strong>Stripe</strong> 处理。付款即表示你同意 Stripe
-            的条款。我们不会保存完整的银行卡信息。
+            付款由 <strong>Stripe</strong> 或 <strong>PayPal</strong>{' '}
+            处理。付款即表示你同意所用支付服务商的条款。我们不会保存完整的银行卡信息。
           </li>
           <li>
             如有优惠码，可在结账时使用，并须遵守我们设定的使用限制。折扣不能兑换现金。
@@ -178,7 +178,7 @@ export const termsZhHans: TermsCopy = {
       body: (
         <p>
           我们依靠第三方来运营本服务，包括
-          Stripe（支付）、Supabase（数据与身份验证）以及电子邮件服务商。你使用相关功能时，可能还须遵守该第三方自己的条款和隐私做法。我们不对第三方服务负责。
+          Stripe 和 PayPal（支付）、Supabase（数据与身份验证）以及电子邮件服务商。你使用相关功能时，可能还须遵守该第三方自己的条款和隐私做法。我们不对第三方服务负责。
         </p>
       ),
     },

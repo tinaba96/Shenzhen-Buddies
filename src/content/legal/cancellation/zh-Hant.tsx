@@ -100,7 +100,7 @@ export const cancellationZhHant: CancellationCopy = {
       title: '5. 退款方式',
       body: (
         <p>
-          退款會經我們的付款服務商 Stripe
+          退款會經你付款時使用的 Stripe 或 PayPal
           退回你原本的付款方式。視乎你的銀行或發卡機構，退款一般需時{' '}
           <strong>5–10 個工作天</strong>
           才會在你的結單上顯示。退款金額按你實際支付的金額（扣除優惠碼折扣後）計算。
@@ -150,10 +150,10 @@ export const cancellationZhHant: CancellationCopy = {
               我們未能確認你選的日子，或我們或嚮導取消行程：<strong>全數退款</strong>；
             </li>
             <li>
-              你在約定開始時間（深圳時間，UTC+8）前 24 小時或以上取消：<strong>全數退款</strong>；
+              你在約定開始時間（深圳時間，UTC+8）前 48 小時或以上取消：<strong>全數退款</strong>；
             </li>
             <li>
-              你在開始前不足 24 小時取消，或沒有到場：<strong>不設退款</strong>。
+              你在開始前不足 48 小時取消，或沒有到場：<strong>不設退款</strong>。
             </li>
           </ul>
           <p>

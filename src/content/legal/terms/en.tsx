@@ -115,8 +115,9 @@ export const termsEn: TermsCopy = {
             confirmed by us or the Guide.
           </li>
           <li>
-            Payments are processed by <strong>Stripe</strong>. By paying,
-            you agree to Stripe&apos;s terms. We do not store full card
+            Payments are processed by <strong>Stripe</strong> or{' '}
+            <strong>PayPal</strong>. By paying, you agree to the terms of the
+            one you use. We do not store full card
             details.
           </li>
           <li>
@@ -232,7 +233,8 @@ export const termsEn: TermsCopy = {
       title: '11. Third-party services',
       body: (
         <p>
-          We rely on third parties — including Stripe (payments), Supabase
+          We rely on third parties — including Stripe and PayPal
+          (payments), Supabase
           (data and authentication), and email providers — to operate the
           Service. Your use of those features may be subject to the third
           party&apos;s own terms and privacy practices. We are not

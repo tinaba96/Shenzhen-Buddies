@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { DEPOSIT_SAFETY_TEXT } from '@/lib/deposit-agreement'
+import { DEPOSIT_NAME_MAX, DEPOSIT_TRIP_MAX } from '@/lib/deposit'
+import { paypalConfigured } from '@/lib/paypal'
+import { DepositPayPal } from './DepositPayPal'
 import { startDepositCheckout } from './actions'
 
 // The US$5 trip reservation deposit, for tourists who have agreed a trip with
@@ -55,6 +58,10 @@ export default async function DepositPage({ searchParams }: Props) {
       ? ERRORS[sp.error]
       : null
 
+  const paypalClientId = paypalConfigured()
+    ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
+    : undefined
+
   return (
     <main className="flex flex-1 flex-col">
       <section className="mx-auto w-full max-w-xl px-6 py-16 sm:py-24">
@@ -62,7 +69,7 @@ export default async function DepositPage({ searchParams }: Props) {
           Trip reservation
         </p>
         <h1 className="sb-display mt-2 text-3xl sm:text-4xl">
-          {paid ? 'Thank you for your deposit' : 'Pay your US$5 deposit'}
+          {paid ? 'Thank you for your deposit' : 'Reserve your spot with a US$5 deposit'}
         </h1>
 
         {paid ? (
@@ -80,24 +87,32 @@ export default async function DepositPage({ searchParams }: Props) {
         ) : (
           <>
             <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-              A small deposit holds your day with Bryan. You pay securely
-              by card on Stripe&apos;s checkout page.
+              A small deposit holds your day with Bryan. You pay securely{' '}
+              {paypalClientId ? 'by card or PayPal.' : <>by card on Stripe&apos;s checkout page.</>}
             </p>
 
-            <ul className="mt-6 space-y-2 rounded-xl bg-zinc-100 px-4 py-4 text-sm leading-relaxed dark:bg-zinc-900">
-              <li>
-                <span className="font-medium">Refunded in full</span> if we
-                cannot confirm your day, or if we cancel.
-              </li>
-              <li>
-                <span className="font-medium">Refunded in full</span> if you
-                cancel 24 hours or more before the trip starts (Shenzhen time).
-              </li>
-              <li>
-                <span className="font-medium">Not refunded</span> if you cancel
-                less than 24 hours before, or do not show up.
-              </li>
-            </ul>
+            {/* Bump DEPOSIT_AGREEMENT_VERSION when a rule here changes, and keep
+                section 9 of /cancellation the same in every language. */}
+            <section className="mt-6 rounded-xl bg-zinc-100 px-4 py-4 text-sm leading-relaxed dark:bg-zinc-900">
+              <h2 className="text-base font-semibold">
+                Deposit &amp; Cancellation Policy
+              </h2>
+              <ul className="mt-3 space-y-3">
+                <li>
+                  <span className="font-semibold">Full refund</span> if we
+                  cannot confirm your requested date or if we cancel the tour.
+                </li>
+                <li>
+                  <span className="font-semibold">Full refund</span> if you
+                  cancel at least 48 hours before your scheduled tour (Shenzhen
+                  time).
+                </li>
+                <li>
+                  <span className="font-semibold">No refund</span> if you cancel
+                  less than 48 hours before the tour or do not show up.
+                </li>
+              </ul>
+            </section>
 
             <form action={startDepositCheckout} className="mt-10 space-y-6">
               <label className="block text-sm font-medium">
@@ -106,7 +121,10 @@ export default async function DepositPage({ searchParams }: Props) {
                   type="text"
                   name="name"
                   required
-                  maxLength={80}
+                  maxLength={DEPOSIT_NAME_MAX}
+                  // Not just spaces.
+                  pattern=".*\S.*"
+                  title="Please enter your name"
                   autoComplete="name"
                   className={input}
                 />
@@ -116,7 +134,7 @@ export default async function DepositPage({ searchParams }: Props) {
                 <input
                   type="text"
                   name="trip"
-                  maxLength={200}
+                  maxLength={DEPOSIT_TRIP_MAX}
                   placeholder="e.g. 14 March, afternoon"
                   className={input}
                 />
@@ -133,7 +151,7 @@ export default async function DepositPage({ searchParams }: Props) {
                     <PolicyLink href="/cancellation">
                       Cancellation &amp; Refund Policy
                     </PolicyLink>{' '}
-                    and the deposit refund rules above.
+                    and the Deposit &amp; Cancellation Policy above.
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-3">
@@ -156,10 +174,22 @@ export default async function DepositPage({ searchParams }: Props) {
                   type="submit"
                   className="block w-full rounded-full bg-zinc-900 px-6 py-3.5 text-center text-sm font-medium text-white shadow-lg shadow-black/10 transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
                 >
-                  Continue to payment — US$5
+                  {paypalClientId ? 'Pay US$5 by card' : 'Continue to payment — US$5'}
                 </button>
+                {paypalClientId && (
+                  <>
+                    <div className="my-4 flex items-center gap-3 text-xs text-zinc-500">
+                      <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                      or
+                      <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                    </div>
+                    <DepositPayPal clientId={paypalClientId} />
+                  </>
+                )}
                 <p className="mt-3 text-center text-xs leading-relaxed text-zinc-500">
-                  Card details go to Stripe, never to us.
+                  {paypalClientId
+                    ? 'Card details go to Stripe and PayPal logins to PayPal, never to us.'
+                    : 'Card details go to Stripe, never to us.'}
                 </p>
               </div>
             </form>

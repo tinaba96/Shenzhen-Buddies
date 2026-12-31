@@ -63,8 +63,9 @@ export const privacyEn: PrivacyCopy = {
           </li>
           <li>
             <strong>Bookings</strong> — the day and time you book, any note
-            you add, the amount paid, currency, and the Stripe checkout /
-            payment identifiers and status. Card numbers stay with Stripe.
+            you add, the amount paid, currency, and the Stripe or
+            PayPal payment identifiers and status. Card numbers stay with the
+            payment processor.
           </li>
           <li>
             <strong>Consent &amp; audit records</strong> — when you book, we
@@ -80,7 +81,7 @@ export const privacyEn: PrivacyCopy = {
             <strong>Reservation deposits</strong> — the name and trip details
             you enter, the amount paid, and when and to which version of our
             terms you agreed. These are stored with your payment in Stripe
-            and emailed to our team.
+            or PayPal and emailed to our team.
           </li>
           <li>
             <strong>Basic technical data</strong> — browser type,
@@ -97,7 +98,8 @@ export const privacyEn: PrivacyCopy = {
             <li>To match you with potential buddies who share your interests.</li>
             <li>To let you message, review, and be reviewed by other users.</li>
             <li>
-              To take bookings and process payments and refunds via Stripe.
+              To take bookings and process payments and refunds via Stripe
+              or PayPal.
             </li>
             <li>
               To keep an audit record that you agreed to our Terms and
@@ -153,9 +155,22 @@ export const privacyEn: PrivacyCopy = {
           </li>
           <li>
             <strong>Stripe</strong> — payments for bookings, and refunds.
-            Stripe handles all payment-card data. (
+            Stripe handles the card data for payments made through it. (
             <a
               href="https://stripe.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              policy
+            </a>
+            )
+          </li>
+          <li>
+            <strong>PayPal</strong> — payments and refunds, if you choose to pay with
+            PayPal. (
+            <a
+              href="https://www.paypal.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
