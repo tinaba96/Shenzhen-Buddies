@@ -94,7 +94,7 @@ export const shenzhenAfterDark: LocalizedPost = {
     {
       k: 'cta',
       label: '跟住在這裏的人過一個晚上',
-      sub: '入夜後在高樓之間走兩小時或三小時，或者到蛇口海邊走兩小時。由你選。',
+      sub: '入夜後在高樓之間走兩小時，或者到蛇口海邊走兩小時。由你選。',
     },
   ],
   faq: [

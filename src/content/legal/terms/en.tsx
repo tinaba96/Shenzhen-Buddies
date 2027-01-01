@@ -98,11 +98,22 @@ export const termsEn: TermsCopy = {
       body: (
         <ul className="ml-5 list-disc space-y-1">
           <li>
-            <strong>Free pilot:</strong> during our pilot period, tours are
-            offered at no charge and no payment is collected at booking.
-            The payment terms below apply only when a price is shown and
-            charged. If we arrange a trip with you directly, we may ask for
-            a small reservation deposit, shown before you pay.
+            <strong>Pilot pricing:</strong> during our pilot period, most
+            tours are free. Where a tour has a price, its page shows it in US
+            dollars, for the whole tour and not per person. We do not collect
+            it on the website when you send a request: you agree with us or
+            the Guide how to pay it.
+          </li>
+          <li>
+            <strong>Reservation deposit:</strong> every tour takes a US$5
+            deposit, paid through a link we or the Guide send you once the
+            plan is agreed. It is returned to you after the tour, under the
+            deposit rules in our Cancellation &amp; Refund Policy.
+          </li>
+          <li>
+            The terms below on hourly rates, payment at booking and
+            promotional codes apply only when a tour is paid for at checkout
+            on the website.
           </li>
           <li>
             Tours are priced at a flat hourly rate, shown at checkout, in{' '}
@@ -139,11 +150,13 @@ export const termsEn: TermsCopy = {
           <Link href="/cancellation" className={accentLinkClass}>
             Cancellation &amp; Refund Policy
           </Link>
-          , which forms part of these Terms. In summary: before a booking is
+          , which forms part of these Terms. In summary, for tours paid for at
+          checkout on the website: before a booking is
           confirmed you may cancel for a full refund; after confirmation,
           refunds are 100% with 72+ hours&apos; notice, 90% between 72 and
-          24 hours, and 20% within 24 hours of the tour. A reservation deposit
-          follows its own refund rules, set out in that policy.
+          24 hours, and 20% within 24 hours of the tour. A reservation deposit,
+          and any tour price you paid directly to us or the Guide, follow the
+          separate refund rules in section 9 of that policy.
         </p>
       ),
     },
@@ -171,7 +184,8 @@ export const termsEn: TermsCopy = {
               to solicit prostitution or trafficking;
             </li>
             <li>
-              arrange payment off-platform to avoid fees, or use another
+              arrange payment off-platform to avoid fees (agreeing how to pay
+              a tour price under section 5 is fine), or use another
               person&apos;s payment method without authorization;
             </li>
             <li>

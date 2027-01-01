@@ -28,10 +28,10 @@ export const en = {
     // page written for that query; the homepage title backs it up.
     siteTitle: 'Shenzhen Buddies — Local help and private outings in Shenzhen',
     siteDescription:
-      'Get local help in Shenzhen from someone who shares your interests. Spend 2 or 3 hours together while they help you set up phone payments, order food and ride the metro. Free during our pilot.',
-    toursTitle: 'Free local experiences in Shenzhen — Shenzhen Buddies',
+      'Get local help in Shenzhen from someone who shares your interests. Spend 2 or 3 hours together while they help you set up phone payments, order food and ride the metro. Most tours are free during our pilot.',
+    toursTitle: 'Local experiences in Shenzhen — Shenzhen Buddies',
     toursDescription:
-      'Six private experiences in Shenzhen, free during our pilot: the Huaqiangbei electronics market, Dongmen street food, Futian after dark, Talent Park, the Shekou waterfront and a bike ride along Shenzhen Bay.',
+      'Six private experiences in Shenzhen, most of them free during our pilot: the Huaqiangbei electronics market, Dongmen street food, Futian after dark, Talent Park, the Shekou waterfront and a bike ride along Shenzhen Bay.',
     // Per-page <title>, description and share card. English values are the
     // strings the pages shipped with before they were translated.
     about: {
@@ -47,7 +47,7 @@ export const en = {
     },
     donate: {
       title: 'Support the pilot — Shenzhen Buddies',
-      description: 'Tours are free while we get Shenzhen Buddies off the ground. If it made your trip better, a small donation keeps it running.',
+      description: 'Most of our tours are free while we get Shenzhen Buddies off the ground. If one made your trip better, a small donation keeps it running.',
     },
     explore: {
       title: 'Explore Shenzhen by district — Shenzhen Buddies',
@@ -64,12 +64,12 @@ export const en = {
       description: 'Border crossings, payments, neighbourhoods and the people who live here. The things worth knowing before you arrive.',
     },
     welcome: {
-      title: 'Your first day in Shenzhen, free — Shenzhen Buddies',
-      description: 'Book a local buddy in Shenzhen for a free 2 or 3 hour day out while we pilot. No card, no deposit — request a day and we confirm by email.',
+      title: 'Your first day in Shenzhen, with a local — Shenzhen Buddies',
+      description: 'Book a local buddy in Shenzhen for a 2 or 3 hour day out. Most tours are free while we pilot. Every tour takes a US$5 deposit that you get back after the tour.',
     },
     guide: {
-      title: 'Book a free tour with a local in Shenzhen — Shenzhen Buddies',
-      description: 'Pick a day and spend two or three hours with someone who actually lives here — no coach, no script, no fixed route. Free during our pilot, booked direct.',
+      title: 'Book a tour with a local in Shenzhen — Shenzhen Buddies',
+      description: 'Pick a day and spend two or three hours with someone who actually lives here — no coach, no script, no fixed route. Most tours are free during our pilot, booked direct.',
     },
     review: {
       title: 'How was your tour? — Shenzhen Buddies',
@@ -79,7 +79,7 @@ export const en = {
     },
     localHelp: {
       title: 'Get local help in Shenzhen — Shenzhen Buddies',
-      description: 'Get help in Shenzhen from someone who lives there. Book a local for 2 or 3 hours to set up Alipay and WeChat Pay, read menus and find your way on the metro. Free during our pilot.',
+      description: 'Get help in Shenzhen from someone who lives there. Book a local for 2 or 3 hours to set up Alipay and WeChat Pay, read menus and find your way on the metro. Most tours are free during our pilot.',
     },
   },
 
@@ -88,7 +88,7 @@ export const en = {
     hoursRange: '{a} or {b} hours',
     free: 'Free',
     oneOnOne: 'Private · 1–2 people',
-    perPerson: 'per person',
+    wholeTour: 'for the whole tour, 1–2 people',
     from: 'from',
     readMore: 'Read more',
     viewAll: 'View all',
@@ -105,7 +105,8 @@ export const en = {
     logIn: 'Log in',
     signUp: 'Sign up',
     exploreFirst: 'Explore Shenzhen first',
-    freeDuringPilot: 'Free during pilot',
+    mostToursFree: 'Most tours free during pilot',
+    depositShort: '+ US$5 deposit, returned after the tour',
     // The WeChat chip in the footer and on /book. {id} is the account ID.
     wechatId: 'WeChat · {id}',
   },
@@ -140,24 +141,24 @@ export const en = {
       badge: 'Now matching in Shenzhen',
       titleLead: 'See Shenzhen with someone ',
       titleAccent: 'who gets you.',
-      body: 'Skip the tour bus. Spend two or three free hours with a local who is into the same things you are: electronics, food, skylines, early mornings.',
-      primaryCta: 'See the free experiences',
+      body: 'Skip the tour bus. Spend two or three hours with a local who is into the same things you are: electronics, food, skylines, early mornings.',
+      primaryCta: 'See the experiences',
       secondaryCta: 'Become a guide',
       scroll: 'Scroll',
     },
     trust: {
       verified: 'ID-verified locals',
-      refund: 'Free during the pilot',
+      refund: 'Most tours free during the pilot',
       reviewed: 'Reviewed by the community',
       noGroups: 'Never a group tour',
     },
     packages: {
       kicker: 'A few hours, one local',
-      title: 'Two or three hours, your pick.',
-      body: 'Every experience below is just you (and a friend, if you like) and a local, free while we pilot. Most run 2 or 3 hours, your pick; Talent Park and Shekou run 2. Each one is built around one thing done properly rather than six things glimpsed from a coach window.',
+      title: 'Two hours, or three if you like.',
+      body: 'Every experience below is just you (and a friend, if you like) and a local. Most are free while we pilot. Huaqiangbei and the Shenzhen Bay ride run 2 or 3 hours, your pick; the others run 2. Each one is built around one thing done properly rather than six things glimpsed from a coach window.',
       featuredLabel: 'Most booked',
       allLink: 'All experiences',
-      priceNote: '{price} during the pilot — your buddy’s time costs nothing, and what you eat or ride you pay at local prices.',
+      priceNote: 'Prices are for the whole tour, not per person. Every tour takes a US$5 deposit that you get back after the tour. What you eat or ride you pay at local prices.',
     },
     // The Business Services section, right after the packages. {rate} is
     // SERVICE_RATE_FROM_USD from src/content/services.ts.
@@ -220,8 +221,8 @@ export const en = {
           body: 'Tell them at hour two that you would rather do something else, and the rest of the day changes. Try that on a coach.',
         },
         {
-          title: 'Free, honestly',
-          body: 'Booking costs nothing during the pilot — no card, no deposit. If we cannot confirm your day, we tell you straight away, and nothing was ever charged.',
+          title: 'Clear prices',
+          body: 'Most tours are free during the pilot, and the others show their price up front. Every tour takes a US$5 deposit that you get back after the tour. If we cannot confirm your day, we tell you straight away and you get it back then.',
         },
       ],
     },
@@ -240,7 +241,7 @@ export const en = {
         },
         {
           title: 'Pick your day',
-          body: 'Open days are listed live. Request one for free — 2 or 3 hours — and we confirm within three business days.',
+          body: 'Open days are listed live. Request 2 or 3 hours and we confirm within three business days. Once you have agreed the plan, your buddy sends a link for the US$5 deposit.',
         },
         {
           title: 'Meet and go',
@@ -273,7 +274,7 @@ export const en = {
       bodyLoggedIn: 'Browse public profiles and start a conversation.',
       // Shown instead of bodyLoggedIn while single-guide mode hides the
       // marketplace: there are no profiles to browse, only a day to book.
-      bodySingleGuide: 'Pick a day and book a free few hours with a local.',
+      bodySingleGuide: 'Pick a day and book a few hours with a local.',
     },
   },
 
@@ -282,12 +283,12 @@ export const en = {
       heroAlt: 'The Shenzhen Bay skyline at dusk, its lit towers reflected in the water',
       kicker: 'Experiences',
       title: 'A few hours, done properly.',
-      body: 'Six private experiences for one or two people, free while we pilot. Some run two hours; on the others you pick two or three. You are booking a local’s afternoon, not a seat on a bus, so the route bends to you on the day.',
-      priceLine: '{price} · 1–2 people · 2 or 3 hours depending on the tour',
+      body: 'Six private experiences for one or two people, most of them free while we pilot. Huaqiangbei and the Shenzhen Bay ride run two or three hours; the others run two. You are booking a local’s afternoon, not a seat on a bus, so the route bends to you on the day.',
+      priceLine: 'Most tours free · 1–2 people · 2 or 3 hours depending on the tour',
       countLine: '{n} experiences',
       notATour: {
         title: 'This is not a tour company.',
-        body: 'There is no coach, no group, no flag and no commission. You book a few hours of a Shenzhen local’s time — free during our pilot — and everything you eat, ride or buy that day you pay for directly at local prices.',
+        body: 'There is no coach, no group, no flag and no commission. You book a few hours of a Shenzhen local’s time, and everything you eat, ride or buy that day you pay for directly at local prices.',
       },
     },
     detail: {
@@ -308,7 +309,9 @@ export const en = {
       groupSize: 'Group size',
       groupSizeValue: '1–2 people',
       price: 'Price',
-      priceNote: 'Free during the pilot — you pay nothing to book. What you eat, ride or buy on the day is yours, at local prices.',
+      priceNote: 'What you eat, ride or buy on the day is yours, at local prices.',
+      depositNote: 'Every tour takes a US$5 deposit. Your buddy sends you the link once you have agreed the plan, and the deposit comes back to you after the tour.',
+      payNote: 'How you pay for the tour itself is something you settle with your buddy in chat.',
       readMore: 'See the full tour',
       otherExperiences: 'Other experiences',
       bookCta: 'Reserve your spot',
@@ -333,7 +336,7 @@ export const en = {
     product: 'Product',
     account: 'Account',
     company: 'Company',
-    discount: 'Free tours (pilot)',
+    discount: 'First time in Shenzhen',
     localHelp: 'Local help in Shenzhen',
     donate: 'Support us',
     about: 'About',
@@ -373,9 +376,9 @@ export const en = {
     messagePlaceholder: 'Who is coming, what you are into, anything to avoid…',
     submit: 'Send request',
     sending: 'Sending…',
-    // Shown above the submit button on both booking forms while tours are
-    // free (FREE_TOURS). The checkbox is required; tips stay optional.
-    pledgeNote: 'Our tours are free, so a short, honest review after your tour means a lot to your buddy. All feedback is welcome, and tips are entirely optional.',
+    // Shown above the submit button on both booking forms while the site has
+    // no checkout (FREE_TOURS). The checkbox is required; tips stay optional.
+    pledgeNote: 'A short, honest review after your tour means a lot to your buddy. All feedback is welcome, and tips are entirely optional.',
     pledgeCheck: 'Happy to leave a review after my tour',
     termsPrefix: 'By sending, you agree to our ',
     termsLink: 'Terms',
@@ -393,7 +396,7 @@ export const en = {
       pledge: 'Please tick the box about leaving a review.',
     },
     thanksTitle: 'Request sent!',
-    thanksBody: 'Your buddy will get back to you on the contact you gave to set the day and time. We confirm within 3 business days.',
+    thanksBody: 'Your buddy will get back to you on the contact you gave to set the day and time. We confirm within 3 business days. Once you have agreed the plan, your buddy sends a link for the US$5 deposit, which you get back after the tour.',
     thanksFaster: 'Want a faster reply? Message us directly:',
     thanksBack: 'Back to the experience',
     thanksMore: 'All experiences',
@@ -427,7 +430,7 @@ export const en = {
       daysRun: 'Days run {min}–{max} hours.',
       tourLength: 'Tour length',
       hourTour: '{n} hour tour',
-      free: 'Free',
+      priceVaries: 'Price depends on the tour',
     },
     notReadyTitle: 'Our guide is almost ready',
     notReadyBody: 'We\'re setting things up — please check back soon.',
@@ -445,8 +448,8 @@ export const en = {
       speaksMany: 'Speaks {n} languages',
       easyTalk: 'Easy to talk to',
       talkBody: 'Match the day to how you like to explore.',
-      freeTitle: 'Free right now',
-      freeBody: 'Tours cost nothing during our pilot. Really.',
+      freeTitle: 'Most tours are free',
+      freeBody: 'The others show their price up front.',
       riskFreeTitle: 'Risk-free',
       riskFreeBody: 'Full refund if we can’t confirm your day.',
     },
@@ -472,8 +475,8 @@ export const en = {
       'Bakeries & coffee stops',
     ],
     bookTitle: 'Book a day together',
-    introFreeFixed: 'Tours are free during our pilot — this one is a {n} hour tour, no payment, no card. One free tour per person at a time, so everyone gets a turn. Request a day and we confirm by email.',
-    introFreeChoice: 'Tours are free during our pilot — pick a 2 or 3 hour tour, no payment, no card. One free tour per person at a time, so everyone gets a turn. Request a day and we confirm by email.',
+    introFreeFixed: 'This one is a {n} hour tour. You pay nothing to send a request. It’s one booking per person at a time, so everyone gets a turn. Request a day and we confirm by email.',
+    introFreeChoice: 'Pick a 2 or 3 hour tour. You pay nothing to send a request. It’s one booking per person at a time, so everyone gets a turn. Request a day and we confirm by email.',
     introPaid: 'Tours run from {min} to {max} hours at {rate}/hour ({low}–{high}). You pay when you book; if we can\'t confirm, you\'re fully refunded.',
     touristsOnly: 'Booking is open to tourists. ',
     createProfileLink: 'Create your profile',
@@ -489,7 +492,7 @@ export const en = {
     },
     live: {
       prefix: 'You already have a tour booked for ',
-      suffix: '. Tours are free, so it\'s one booking per person at a time and everyone gets a turn — once it\'s done you\'re welcome to book another. Need a different day? Cancel it under “Your bookings” below first.',
+      suffix: '. It\'s one booking per person at a time and everyone gets a turn — once it\'s done you\'re welcome to book another. Need a different day? Cancel it under “Your bookings” below first.',
     },
     noDates: 'No open dates right now — please check back soon.',
     availableDays: 'Available days',
@@ -499,7 +502,7 @@ export const en = {
     notePlaceholder: 'What you\'d love to see, dietary needs, meeting point ideas…',
     policy: {
       title: 'Cancellation policy',
-      free: 'The tour is free, and so is cancelling — just do it before the tour starts so the time slot opens up for someone else.',
+      free: 'You can cancel any time before the tour starts, and the time slot opens up for someone else. If you have paid the US$5 deposit, you get it back when you cancel before your day is confirmed, or at least 48 hours ahead.',
       beforeConfirm: 'Before we confirm: ',
       fullRefund: 'full refund',
       anytime: ', anytime',
@@ -509,11 +512,11 @@ export const en = {
       readFull: 'Read the full policy',
     },
     submit: {
-      free: 'Request this day — it’s free',
+      free: 'Request this day',
       paid: 'Continue to payment',
       pendingFree: 'Sending request…',
       pendingPaid: 'Going to payment…',
-      noteFree: 'Nothing to pay — we confirm by email within 3 business days.',
+      noteFree: 'Nothing to pay now — we confirm by email within 3 business days.',
       notePaid: 'You pay {rate}/hour now to hold the day. We confirm within 3 business days — if we can’t, you’re fully refunded.',
     },
     agree: {
@@ -524,13 +527,13 @@ export const en = {
       suffix: '.',
     },
     support: {
-      lead: 'The tours are free.',
+      lead: 'Most of our tours are free.',
       body: ' If you like what we\'re building, you can chip in to keep the pilot running.',
       cta: 'Support the pilot →',
     },
     mine: {
       title: 'Your requests',
-      cancelFree: 'Cancelling is free, any time before the tour starts. ',
+      cancelFree: 'You can cancel any time before the tour starts. The US$5 deposit is refunded if you cancel before your day is confirmed, or at least 48 hours ahead. ',
       cancelPaid: 'Cancellation: free up to 72h before · 10% fee within 72h · 80% fee within 24h. Before it\'s confirmed, you\'re always fully refunded. ',
       fullPolicy: 'Full policy',
       fullPolicySuffix: '.',
@@ -556,7 +559,7 @@ export const en = {
       guestNote: 'Leave your WhatsApp, WeChat or email and {name} will message you to set the time. Or, to pick an exact slot now:',
       signup: 'Sign up to book this day',
       loginPrefix: 'Takes under a minute. Already have an account? ',
-      loginSuffixFree: '. This day stays open while you do — and the tour itself is free during our pilot.',
+      loginSuffixFree: '. This day stays open while you do.',
       loginSuffixPaid: '. This day stays open while you do — and if {name}\'s day can\'t be confirmed, you\'re fully refunded.',
     },
     errors: {
@@ -565,15 +568,15 @@ export const en = {
       pastDay: 'That day has already passed — pick another one.',
       startTime: 'Pick a valid start time.',
       lengthRange: 'Tours run from {min} to {max} hours.',
-      freeLengths: 'Pick one of the free tour lengths: {lengths} hours.',
+      freeLengths: 'Please pick a length this tour runs: {lengths} hours.',
       or: ' or ',
       checkBookings: 'Could not check your bookings — please try again.',
-      liveBooked: 'You already have a tour booked for {when}. Tours are free, so it\'s one booking per person at a time — cancel it first if you\'d like a different one.',
+      liveBooked: 'You already have a tour booked for {when}. It\'s one booking per person at a time — cancel it first if you\'d like a different one.',
       notAvailable: 'The guide is not available on that day.',
       checkAvailability: 'Could not check availability — please try again.',
       slotTaken: '{range} isn\'t available on that day — it\'s outside the guide\'s hours or too close to another booking. Pick a listed slot.',
       justBooked: 'Sorry — that time was just booked by someone else.',
-      alreadyBooked: 'You already have a tour booked. Tours are free, so it\'s one booking per person at a time — cancel it first if you\'d like a different one.',
+      alreadyBooked: 'You already have a tour booked. It\'s one booking per person at a time — cancel it first if you\'d like a different one.',
       createFailed: 'Could not create the booking.',
       cancelMissing: 'Missing booking id.',
       cancelNotFound: 'Booking not found.',
@@ -699,7 +702,7 @@ export const en = {
     quote: "Every good day we've had in a new city started the same way: someone who lived there said, “come on, I'll show you.”",
     cta: {
       title: "Come along while it's small.",
-      body: 'Tours are free during the pilot, the two of us look at every new sign-up ourselves, and what early users ask for decides what we build next.',
+      body: 'Most tours are free during the pilot, the two of us look at every new sign-up ourselves, and what early users ask for decides what we build next.',
       join: 'Join the pilot',
       talk: 'Talk to us',
     },
@@ -975,7 +978,7 @@ export const en = {
     placeholder: 'What stood out — good or bad?',
     note: "Tapping a thumb saves your review. Honest reviews — good or bad — are published on {name}'s profile and may appear elsewhere on our site.",
     tipTitle: 'Want to leave {name} a tip?',
-    tipBody: 'Totally optional — the tour stays free either way. 100% goes to {name}.',
+    tipBody: 'Totally optional. 100% goes to {name}.',
     errors: {
       notFound: 'Booking not found.',
       notApproved: 'Only confirmed tours can be reviewed.',
@@ -1185,7 +1188,7 @@ export const en = {
     kicker: 'Visiting Shenzhen',
     title: 'Get local help in Shenzhen from someone who lives here.',
     body: 'Shenzhen runs on phone payments, and many of the apps you use at home do not work here. Book a local for 2 or 3 hours and sort it out together.',
-    primaryCta: 'Book a local, free',
+    primaryCta: 'Book a local',
     secondaryCta: 'Ask us a question',
     helpWith: {
       kicker: 'What a local can help with',
@@ -1227,7 +1230,7 @@ export const en = {
         },
         {
           title: 'Pick a day',
-          body: 'Open days are listed live. Request 2 or 3 hours for free, and we reply by email within three business days.',
+          body: 'Open days are listed live. Request 2 or 3 hours, and we reply by email within three business days.',
         },
         {
           title: 'Meet your local',
@@ -1250,7 +1253,7 @@ export const en = {
       items: [
         {
           q: 'How can a foreigner get local help in Shenzhen?',
-          a: 'Book a local buddy on Shenzhen Buddies. Pick a day and request 2 or 3 hours. Once we confirm, someone who lives in Shenzhen meets you and helps with payments, food and getting around. It is free during our pilot.',
+          a: 'Book a local buddy on Shenzhen Buddies. Pick a day and request 2 or 3 hours. Once we confirm, someone who lives in Shenzhen meets you and helps with payments, food and getting around. Most tours are free during our pilot.',
         },
         {
           q: 'Do I need to speak Chinese?',
@@ -1266,13 +1269,13 @@ export const en = {
         },
         {
           q: 'How much does it cost?',
-          a: 'Nothing during the pilot — no card, no deposit. If we cannot confirm your day, we tell you straight away.',
+          a: 'Most tours are free during the pilot. Huaqiangbei is US$30 for 2 hours or US$40 for 3 hours, and Dongmen is US$10 for 2 hours. Those prices are for the whole tour, not per person. Every tour takes a US$5 deposit that you get back after the tour.',
         },
       ],
     },
     final: {
       title: 'Need a hand in Shenzhen?',
-      body: 'Pick a day and meet a local who knows the city. Free while we pilot.',
+      body: 'Pick a day and meet a local who knows the city. Most tours are free while we pilot.',
       primaryCta: 'See open days',
       secondaryCta: 'Contact us',
     },
@@ -1281,34 +1284,29 @@ export const en = {
   // /welcome — the landing page linked from social bios.
   welcome: {
     heroAlt: 'Shenzhen skyline at dusk',
-    badge: 'Pilot season · every tour is free',
+    badge: 'Pilot season · most tours are free',
     titleLead: 'Your first day in Shenzhen, ',
-    titleAccent: 'free.',
-    body: 'Skip the tour bus. Spend 2 or 3 hours with someone who lives here and knows where the food is. While we’re piloting, it costs you nothing.',
+    titleAccent: 'with a local.',
+    body: 'Skip the tour bus. Spend 2 or 3 hours with someone who lives here and knows where the food is. While we’re piloting, most tours are free.',
     ticketLabel: 'Pilot price',
-    ticketFree: 'FREE',
-    ticketNoCode: 'no code needed',
-    ticketNote: 'No card, no deposit, no checkout — just pick a day',
-    bookCta: 'Book my free day →',
+    ticketFree: 'Most tours free',
+    ticketDeposit: 'deposit, returned',
+    ticketNote: 'Your buddy sends the deposit link once you’ve agreed the plan. The deposit comes back to you after the tour.',
+    bookCta: 'Book my day →',
     experiencesCta: 'See the experiences',
-    trust: ['Free 2 or 3 hour tours', 'No card, no deposit', 'Confirmed by email'],
+    trust: ['2 or 3 hour tours', 'US$5 deposit, returned', 'Confirmed by email'],
     deal: {
-      kicker: 'The pilot deal',
-      titleLead: 'Your buddy’s time, for ',
-      titleAccent: 'nothing.',
-      body: 'While we get Shenzhen Buddies off the ground, every tour is free — pick a 2 or 3 hour day with a local buddy. There is no payment step at all: request a day, and we confirm by email within three business days.',
+      kicker: 'Prices',
+      titleLead: 'What it ',
+      titleAccent: 'costs.',
+      body: 'While we get Shenzhen Buddies off the ground, most tours are free. A price is for the whole tour, for one or two people, and you settle with your buddy how to pay it. Every tour takes a US$5 deposit: your buddy sends the link once you’ve agreed the plan, and the deposit comes back to you after the tour.',
       cta: 'Pick a day',
-      exampleLabel: 'Example · a 3-hour tour',
-      rateNote: 'The usual CA$10/hour rate is off during the pilot',
+      exampleLabel: 'Our tours',
       rows: {
-        length: 'Tour length',
-        lengthValue: '2 or 3 hours',
-        time: 'Your buddy’s time',
-        timeValue: 'Free',
         extras: 'What you eat & ride',
         extrasValue: 'Local prices, paid direct',
-        payment: 'Payment step',
-        paymentValue: 'None',
+        deposit: 'Deposit, every tour',
+        depositValue: 'US$5, returned',
       },
     },
     how: {
@@ -1317,15 +1315,15 @@ export const en = {
       steps: [
         {
           title: 'Pick your day',
-          body: 'Choose an open date, then a 2 or 3 hour tour — your pick.',
+          body: 'Choose an open date and how long you want to go out for.',
         },
         {
-          title: 'Request it, free',
-          body: 'No card, no checkout. Your request goes straight to your buddy.',
+          title: 'Request it',
+          body: 'Your request goes straight to your buddy. Nothing to pay at this step.',
         },
         {
           title: 'Get confirmed',
-          body: 'We confirm by email within 3 business days. Then just show up.',
+          body: 'We confirm by email within 3 business days. Your buddy sends the US$5 deposit link once you’ve agreed the plan. Then just show up.',
         },
       ],
     },
@@ -1338,12 +1336,12 @@ export const en = {
           body: 'A few hours with someone who actually lives here and likes showing people around.',
         },
         {
-          title: 'Completely free',
-          body: 'The pilot costs you nothing. If the day deserved it, you can tip your buddy afterwards — that part is up to you.',
+          title: 'Most tours are free',
+          body: 'The others show their price up front. If the day deserved it, you can tip your buddy afterwards — that part is up to you.',
         },
         {
-          title: 'Nothing at stake',
-          body: 'No payment means nothing to refund. If we can’t confirm your day, we tell you straight away and you’ve lost nothing.',
+          title: 'Your deposit comes back',
+          body: 'You get your US$5 back after the tour. You also get it back if we can’t confirm your day, or if you cancel before it’s confirmed or at least 48 hours ahead.',
         },
       ],
     },
@@ -1352,20 +1350,24 @@ export const en = {
       title: 'Before you book',
       items: [
         {
-          q: 'Is it really free?',
-          a: 'Yes. While we pilot the service, your buddy’s time costs nothing — no card, no deposit, no checkout page. Anything you eat, ride or buy on the day you pay for directly, at local prices.',
+          q: 'What does it cost?',
+          a: 'Most tours are free during the pilot. Huaqiangbei is US$30 for 2 hours or US$40 for 3 hours, and Dongmen is US$10 for 2 hours. Those prices are for the whole tour, not per person. Every tour takes a US$5 deposit that you get back after the tour. Anything you eat, ride or buy on the day you pay for directly, at local prices.',
         },
         {
-          q: 'What’s the catch?',
-          a: 'There isn’t one. We’re new and we’d rather earn reviews than revenue right now. If you loved your day, you can leave a tip or a donation — both optional.',
+          q: 'Why are most tours free?',
+          a: 'We’re new, and right now we’d rather earn reviews than revenue. If you loved your day, you can leave a tip or a donation — both optional.',
+        },
+        {
+          q: 'When do I get my deposit back?',
+          a: 'After the tour, in full. You also get it back if we can’t confirm your day, if we cancel, or if you cancel before your day is confirmed or at least 48 hours ahead. Once your day is confirmed, it isn’t refunded if you cancel later than that or don’t show up. If you’ve already paid for the tour itself, the same rules apply when a tour is cancelled.',
         },
         {
           q: 'How long is a tour?',
-          a: 'Most tours run 2 or 3 hours, your choice. Talent Park and Shekou run 2. Always private: you (and a friend, if you like) and your buddy.',
+          a: 'Most run 2 hours. For Huaqiangbei and the Shenzhen Bay ride you pick 2 or 3. Always private: you (and a friend, if you like) and your buddy.',
         },
         {
           q: 'Can I book more than one tour?',
-          a: 'One at a time. Tours are free, so we keep it to one booking per person until that tour is done — that way everyone gets a turn. Once it’s over, you’re welcome to book another.',
+          a: 'One at a time. We keep it to one booking per person until that tour is done — that way everyone gets a turn. Once it’s over, you’re welcome to book another.',
         },
         {
           q: 'When will I know it’s confirmed?',
@@ -1375,8 +1377,8 @@ export const en = {
     },
     final: {
       title: 'Shenzhen is better with a friend.',
-      body: 'Pick a date and book your first day out — completely free while we pilot.',
-      primaryCta: 'Book my free day →',
+      body: 'Pick a date and book your first day out. Most tours are free while we pilot.',
+      primaryCta: 'Book my day →',
       secondaryCta: 'I already have an account',
     },
   },
@@ -1408,17 +1410,17 @@ export const en = {
     signup: {
       kicker: 'Get started',
       title: 'Create your account',
-      sub: 'Free during pilot. Takes under a minute.',
+      sub: 'Free to join. Takes under a minute.',
       checkEmail: 'Check your email to confirm your address, then log in.',
       pending: 'Signing up…',
       submit: 'Sign up',
       haveAccount: 'Already have an account?',
       loginLink: 'Log in',
       photoAlt: 'Skewers grilling at a Shenzhen night-market stall',
-      panelTitle: 'Casual. Personal. Free for now.',
+      panelTitle: 'Casual. Personal. Local.',
       panelBody:
         'Match by what you actually like — language, food, art, hiking, electronics — and meet a local who knows the spot.',
-      points: ['Free during the pilot', 'Cancel anytime', 'Reviewed by the community'],
+      points: ['Most tours free during the pilot', 'Cancel anytime', 'Reviewed by the community'],
     },
     forgot: {
       kicker: 'Forgot your password?',
@@ -1456,12 +1458,12 @@ export const en = {
   // /donate. errors are keyed by the code ./actions puts in ?error=.
   donate: {
     kicker: 'Support the pilot',
-    titleLine1: 'The tours are free.',
+    titleLine1: 'Most tours are free.',
     titleLine2: "Running them isn't.",
-    body: "While we get Shenzhen Buddies off the ground, every tour is free — no booking fee, no hourly rate. If a day out with a buddy made your trip better, or you just like what we're building, a small donation helps cover the guides' time and keeps the pilot going. Any amount, any time — booking or no booking.",
+    body: 'While we get Shenzhen Buddies off the ground, most tours are free. If a day out with a buddy made your trip better, or you just like what we\'re building, a small donation helps cover the guides\' time and keeps the pilot going. Any amount, any time — booking or no booking.',
     thanks: 'Thank you! Your donation came through — it genuinely keeps this running.',
     bookPrefix: "Haven't booked yet? ",
-    bookLink: 'Book a free tour first',
+    bookLink: 'Book a tour first',
     bookSuffix: ' — that helps us even more.',
     errors: {
       setup: 'Donations are not set up yet — thank you for the thought!',

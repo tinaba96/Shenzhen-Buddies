@@ -155,7 +155,7 @@ export const futianNewDowntown: Post = {
     {
       k: 'cta',
       label: 'Book the Futian skyline walk',
-      sub: 'Two or three hours in the CBD after dark, with a buddy who knows the route and when to start.',
+      sub: 'Two hours in the CBD after dark, with a buddy who knows the route and when to start.',
     },
   ],
   faq: [

@@ -19,8 +19,8 @@ import type { Post } from './types'
 //     advice; a named stall is a broken link in six months.
 //   - "The grills come out around five", the street performers, and the
 //     arcade (claw machines, rhythm games) are all lifted from the
-//     owner-written Dongmen Laojie package (bestStart and the 3-hour
-//     itinerary), so the post and the tour card describe the same evening.
+//     owner-written Dongmen Laojie package (bestStart and its former
+//     3-hour itinerary; the tour is 2 hours now and has no arcade stop).
 //
 // Prices are absent. Payment setup is linked, not restated — the
 // border-crossing post carries the lastChecked date for that.
@@ -123,7 +123,7 @@ export const dongmenOldDowntown: Post = {
     {
       k: 'cta',
       label: 'Book the Dongmen Laojie walk',
-      sub: 'Two or three hours, one snack street at a time, with a buddy who knows which windows are worth the wait.',
+      sub: 'Two hours, one snack street at a time, with a buddy who knows which windows are worth the wait.',
     },
   ],
   faq: [

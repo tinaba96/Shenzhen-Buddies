@@ -2,14 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { PackageCard } from '@/components/PackageCard'
-import { packagePrice } from '@/content/packages'
 import {
   localizedFeaturedPackage,
   localizedOtherPackages,
   localizedPackages,
 } from '@/content/packages-i18n'
 import { getI18n } from '@/i18n/server'
-import { FREE_TOURS } from '@/lib/booking'
 import { DEFAULT_OG_IMAGE, siteUrl } from '@/lib/config'
 import { HeroImage } from '@/components/HeroImage'
 
@@ -45,8 +43,6 @@ export default async function ToursPage() {
   const featured = localizedFeaturedPackage(locale)
   const rest = localizedOtherPackages(locale)
   const all = localizedPackages(locale)
-  // Free pilot: a localized "Free" instead of a money amount.
-  const price = FREE_TOURS ? t.common.free : packagePrice()
   const base = siteUrl()
 
   // An ItemList of the experiences, so a search engine can see this page is a
@@ -98,7 +94,7 @@ export default async function ToursPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
             <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur">
-              {t.tours.index.priceLine.replace('{price}', price)}
+              {t.tours.index.priceLine}
             </span>
             <span className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur">
               {t.tours.index.countLine.replace('{n}', String(all.length))}
@@ -126,14 +122,13 @@ export default async function ToursPage() {
           pkg={featured}
           t={t}
           locale={locale}
-          price={price}
           variant="featured"
           eager
         />
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((pkg) => (
             <li key={pkg.slug} className="sb-rise">
-              <PackageCard pkg={pkg} t={t} locale={locale} price={price} />
+              <PackageCard pkg={pkg} t={t} locale={locale} />
             </li>
           ))}
         </ul>
@@ -146,7 +141,7 @@ export default async function ToursPage() {
             {t.home.finalCta.titleAnon}
           </h2>
           <p className="mt-4 text-sm text-zinc-400">
-            {t.home.packages.priceNote.replace('{price}', price)}
+            {t.home.packages.priceNote}
           </p>
           <Link
             href="/guide"

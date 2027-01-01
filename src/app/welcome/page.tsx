@@ -3,13 +3,20 @@ import type { Metadata } from 'next'
 import { DEFAULT_OG_IMAGE } from '@/lib/config'
 import { HeroImage } from '@/components/HeroImage'
 import { ReviewCards } from '@/components/ReviewCards'
+import {
+  packageHoursLabel,
+  packagePriceByLength,
+  packagePriceLabel,
+} from '@/content/packages'
+import { localizedPackages } from '@/content/packages-i18n'
 import type { Dictionary } from '@/i18n'
+import { LOCALE_META, type Locale } from '@/i18n/config'
 import { getI18n } from '@/i18n/server'
 import { latestReviews } from '@/lib/latest-reviews'
 
 // This URL is pasted into Instagram/X/Threads bios, so it stays put — but the
-// offer on it moved with the free pilot: no promo code, the whole tour is
-// free. The VIP50 flow it replaced is in git history if paid tours return.
+// offer on it moves: most tours are free, some have a price, and every tour takes
+// a returnable US$5 deposit. The price list below comes from content/packages.
 
 export async function generateMetadata(): Promise<Metadata> {
   const { meta, t } = await getI18n()
@@ -45,12 +52,12 @@ export async function generateMetadata(): Promise<Metadata> {
 type Copy = { t: Dictionary['welcome'] }
 
 export default async function WelcomePage() {
-  const { t } = await getI18n()
+  const { locale, t } = await getI18n()
   const copy = t.welcome
   return (
     <main className="flex flex-1 flex-col">
       <Hero t={copy} />
-      <DealStrip t={copy} />
+      <DealStrip t={copy} common={t.common} locale={locale} />
       <HowItWorks t={copy} />
       <Why t={copy} />
       <Testimonials t={t.home.testimonials} />
@@ -98,7 +105,7 @@ function Hero({ t }: Copy) {
           {t.body}
         </p>
 
-        {/* The free "ticket" — same shape the promo code used to sit in */}
+        {/* The price "ticket" — same shape the promo code used to sit in */}
         <div className="mt-10 w-full max-w-md">
           <div className="relative rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 p-[2px] shadow-2xl shadow-rose-500/30">
             <div className="relative flex items-center justify-between gap-4 rounded-[15px] bg-zinc-950/90 px-6 py-5 backdrop-blur">
@@ -114,9 +121,9 @@ function Hero({ t }: Copy) {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-bold leading-none">CA$0</p>
+                <p className="text-3xl font-bold leading-none">US$5</p>
                 <p className="text-[11px] uppercase tracking-wider text-white/60">
-                  {t.ticketNoCode}
+                  {t.ticketDeposit}
                 </p>
               </div>
             </div>
@@ -167,7 +174,28 @@ function TrustItem({ children }: { children: React.ReactNode }) {
 
 /* ----------------------------- Deal strip ------------------------------ */
 
-function DealStrip({ t }: Copy) {
+function DealStrip({
+  t,
+  common,
+  locale,
+}: Copy & { common: Dictionary['common']; locale: Locale }) {
+  // One row per tour, or one per length when the lengths are priced apart.
+  const rows = localizedPackages(locale).flatMap((pkg) => {
+    const byLength = packagePriceByLength(pkg, common)
+    return byLength.length > 0
+      ? byLength.map((l) => ({
+          key: `${pkg.slug}-${l.hours}`,
+          label: `${pkg.title}${LOCALE_META[locale].sep}${l.label}`,
+          value: l.price,
+        }))
+      : [
+          {
+            key: pkg.slug,
+            label: `${pkg.title}${LOCALE_META[locale].sep}${packageHoursLabel(pkg, common)}`,
+            value: packagePriceLabel(pkg, common),
+          },
+        ]
+  })
   return (
     <section className="border-y border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
       <div className="mx-auto max-w-5xl px-6 py-16">
@@ -197,25 +225,19 @@ function DealStrip({ t }: Copy) {
             </Link>
           </div>
 
-          {/* Price example card */}
-          <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-amber-50 to-rose-50 p-8 shadow-sm dark:border-zinc-800 dark:from-amber-950/30 dark:to-rose-950/30">
+          {/* Price list */}
+          <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-amber-50 to-rose-50 p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:from-amber-950/30 dark:to-rose-950/30">
             <p className="text-sm font-medium text-zinc-500">
               {t.deal.exampleLabel}
             </p>
-            <div className="mt-4 flex items-end gap-3">
-              <span className="text-2xl text-zinc-400 line-through">CA$30</span>
-              <span className="bg-gradient-to-r from-amber-500 to-rose-500 bg-clip-text text-5xl font-bold tracking-tight text-transparent">
-                CA$0
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-              {t.deal.rateNote}
-            </p>
-            <dl className="mt-6 space-y-2 border-t border-zinc-200/70 pt-4 text-sm dark:border-zinc-700/70">
-              <Row label={t.deal.rows.length} value={t.deal.rows.lengthValue} />
-              <Row label={t.deal.rows.time} value={t.deal.rows.timeValue} highlight />
+            <dl className="mt-4 space-y-2.5 text-sm">
+              {rows.map((r) => (
+                <Row key={r.key} label={r.label} value={r.value} highlight />
+              ))}
+            </dl>
+            <dl className="mt-4 space-y-2.5 border-t border-zinc-200/70 pt-4 text-sm dark:border-zinc-700/70">
+              <Row label={t.deal.rows.deposit} value={t.deal.rows.depositValue} />
               <Row label={t.deal.rows.extras} value={t.deal.rows.extrasValue} />
-              <Row label={t.deal.rows.payment} value={t.deal.rows.paymentValue} />
             </dl>
           </div>
         </div>
@@ -234,13 +256,13 @@ function Row({
   highlight?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between">
-      <dt className="text-zinc-500">{label}</dt>
+    <div className="flex items-baseline justify-between gap-4">
+      <dt className="text-zinc-600 dark:text-zinc-400">{label}</dt>
       <dd
         className={
           highlight
-            ? 'font-semibold text-rose-600 dark:text-rose-400'
-            : 'font-medium text-zinc-800 dark:text-zinc-200'
+            ? 'shrink-0 font-semibold text-rose-600 dark:text-rose-400'
+            : 'text-right font-medium text-zinc-800 dark:text-zinc-200'
         }
       >
         {value}

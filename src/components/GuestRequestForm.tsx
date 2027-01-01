@@ -50,9 +50,10 @@ export function GuestRequestForm({
   labels: l,
 }: {
   packageSlug: string
-  lengths: number[]
+  // `price` is already worded for the visitor: "US$30" or "Free".
+  lengths: { hours: number; price: string }[]
   defaultLength: number
-  // Free tours only: the review pledge checkbox above the submit button.
+  // No on-site checkout only: the review pledge checkbox above the submit button.
   askReview: boolean
   labels: Labels
 }) {
@@ -113,7 +114,7 @@ export function GuestRequestForm({
       <fieldset>
         <legend className="text-sm font-medium">{l.length}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
-          {lengths.map((n) => (
+          {lengths.map(({ hours: n, price }) => (
             <label
               key={n}
               className="cursor-pointer rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium transition has-[:checked]:border-zinc-900 has-[:checked]:bg-zinc-900 has-[:checked]:text-white dark:border-zinc-700 dark:has-[:checked]:border-white dark:has-[:checked]:bg-white dark:has-[:checked]:text-zinc-900"
@@ -126,6 +127,7 @@ export function GuestRequestForm({
                 className="sr-only"
               />
               {l.hours.replace('{n}', String(n))}
+              <span className="ml-2 font-normal opacity-70">{price}</span>
             </label>
           ))}
         </div>

@@ -1,10 +1,12 @@
 // Shared types and pure helpers for the beta booking flow.
 // All hours are whole-hour wall-clock times in Shenzhen (0–24).
 
-// Free-pilot mode. While true, tours cost nothing and come only in the fixed
-// lengths below — the paid flow (Stripe/PayPal checkout, hourly pricing,
-// refunds) stays in the codebase untouched and comes back by flipping this
-// to false. Nothing else needs to change: every constant below derives from it.
+// Pilot mode: no checkout on the site. While true, a booking charges nothing
+// here and tours come only in the fixed lengths below. It does NOT mean every
+// tour is free: some have a price (`priceUsd` in content/packages) that the
+// guide settles with the guest, and every tour takes the US$5 deposit
+// (/deposit). Flipping this to false brings back the old hourly CA$ checkout,
+// which ignores those prices, so do not flip it to charge for a tour.
 export const FREE_TOURS = true
 
 // Guest requests. While true, "Reserve your spot" sends visitors to /book,
@@ -16,7 +18,7 @@ export const FREE_TOURS = true
 // the tour_requests table and /admin's request list stay for the records.
 export const GUEST_REQUESTS = true
 
-// The only lengths a tourist can pick while the pilot is free. Whole hours
+// The only lengths a tourist can pick during the pilot. Whole hours
 // because start_hour/end_hour are integer columns; 3 is the default the form
 // preselects.
 export const FREE_TOUR_LENGTHS = [2, 3]
@@ -84,7 +86,7 @@ export function amountCentsForHours(hours: number): number {
   return hours * HOURLY_RATE_CENTS
 }
 
-// 5000 -> "$50.00" (en-CA renders CAD as a bare "$"; packages.ts uses en-US where "CA$" is wanted)
+// 5000 -> "$50.00" (en-CA renders CAD as a bare "$"). Tour prices use formatUsd in content/packages.
 export function formatMoney(cents: number, currency: string = CURRENCY): string {
   return new Intl.NumberFormat('en-CA', {
     style: 'currency',
@@ -114,7 +116,7 @@ export const ACTIVE_BOOKING_STATUSES: BookingStatus[] = [
   'approved',
 ]
 
-// Free pilot: one booking per tourist at a time. A booking is "live" while
+// One booking per tourist at a time. A booking is "live" while
 // it still counts as that one — awaiting review, confirmed, or a fresh
 // checkout hold — and its end time hasn't passed. Mirrored by the
 // bookings_one_at_a_time trigger (migration 0019); keep the two in sync.

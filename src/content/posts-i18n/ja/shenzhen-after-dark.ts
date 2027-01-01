@@ -96,7 +96,7 @@ export const shenzhenAfterDark: LocalizedPost = {
     {
       k: 'cta',
       label: 'ここに住む人と、夜を過ごす',
-      sub: '日が暮れたあとのビル街を2時間か3時間、または蛇口の水辺を2時間。お好きなほうで。',
+      sub: '日が暮れたあとのビル街を2時間、または蛇口の水辺を2時間。お好きなほうで。',
     },
   ],
   faq: [

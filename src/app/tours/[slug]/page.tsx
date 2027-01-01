@@ -7,11 +7,13 @@ import { PackageCard } from '@/components/PackageCard'
 import { focusFor } from '@/content/gallery'
 import {
   bookHref,
-  CURRENCY_FOR_PACKAGES,
   defaultItinerary,
   packageHoursLabel,
-  packagePrice,
-  packagePriceCents,
+  isPaidPackage,
+  packageLengths,
+  packagePriceByLength,
+  packagePriceLabel,
+  packagePriceUsd,
   packages,
 } from '@/content/packages'
 import {
@@ -23,7 +25,7 @@ import {
 import { getPublishedPost } from '@/content/posts'
 import { localizePost } from '@/content/posts-i18n'
 import { getI18n } from '@/i18n/server'
-import { FREE_TOURS, GUEST_REQUESTS } from '@/lib/booking'
+import { GUEST_REQUESTS } from '@/lib/booking'
 import { DEFAULT_OG_IMAGE, siteUrl } from '@/lib/config'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -81,10 +83,10 @@ export default async function TourDetailPage({ params }: Props) {
   if (!pkg) notFound()
   const photoFocus = focusFor(pkg.photo)
 
-  // Free pilot: a localized "Free" instead of a money amount. The JSON-LD
-  // offer below prices itself from packagePriceCents(), which is 0 while
-  // FREE_TOURS is on — same source, same answer.
-  const price = FREE_TOURS ? t.common.free : packagePrice()
+  // The structured-data offers below read the same prices as the page.
+  const price = packagePriceLabel(pkg, t.common)
+  const priceByLength = packagePriceByLength(pkg, t.common)
+  const paid = isPaidPackage(pkg)
   const others = localizedPackages(locale).filter((p) => p.slug !== pkg.slug)
   const related = others.slice(0, 3)
   const basePost = pkg.readMoreSlug ? getPublishedPost(pkg.readMoreSlug) : undefined
@@ -112,13 +114,15 @@ export default async function TourDetailPage({ params }: Props) {
         name: beat.title,
       })),
     },
-    offers: {
+    // One offer per length the tour is sold at.
+    offers: packageLengths(pkg).map((hours) => ({
       '@type': 'Offer',
-      price: (packagePriceCents() / 100).toFixed(2),
-      priceCurrency: CURRENCY_FOR_PACKAGES,
+      name: t.common.hours.replace('{n}', String(hours)),
+      price: packagePriceUsd(pkg, hours).toFixed(2),
+      priceCurrency: 'USD',
       url: `${base}${bookHref(pkg)}`,
       availability: 'https://schema.org/LimitedAvailability',
-    },
+    })),
   }
 
   return (
@@ -318,10 +322,29 @@ export default async function TourDetailPage({ params }: Props) {
             <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
               {t.tours.detail.price}
             </p>
-            <p className="mt-1 text-4xl font-semibold tracking-tight">{price}</p>
-            {!FREE_TOURS && (
-              <p className="mt-1 text-xs text-zinc-500">{t.common.perPerson}</p>
+            {priceByLength.length > 0 ? (
+              <ul className="mt-1 space-y-1">
+                {priceByLength.map((l) => (
+                  <li key={l.hours} className="flex items-baseline gap-3">
+                    <span className="text-4xl font-semibold tracking-tight">
+                      {l.price}
+                    </span>
+                    <span className="text-sm text-zinc-500">{l.label}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-1 text-4xl font-semibold tracking-tight">{price}</p>
             )}
+            {paid && (
+              <p className="mt-1 text-xs text-zinc-500">{t.common.wholeTour}</p>
+            )}
+            <p className="mt-3 rounded-xl bg-zinc-100 px-3.5 py-3 text-xs leading-relaxed text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+              {t.tours.detail.depositNote}
+              {paid && (
+                <span className="mt-1.5 block">{t.tours.detail.payNote}</span>
+              )}
+            </p>
 
             <dl className="mt-6 space-y-3 border-t border-zinc-100 pt-5 text-sm dark:border-zinc-800">
               <Row label={t.tours.detail.duration}>
@@ -364,7 +387,7 @@ export default async function TourDetailPage({ params }: Props) {
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((other) => (
               <li key={other.slug}>
-                <PackageCard pkg={other} t={t} locale={locale} price={price} />
+                <PackageCard pkg={other} t={t} locale={locale} />
               </li>
             ))}
           </ul>

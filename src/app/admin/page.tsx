@@ -267,7 +267,11 @@ export default async function AdminPage({ searchParams }: Props) {
                         {email && <> · {email}</>}
                       </p>
                       <p className="mt-1 text-xs text-zinc-400">
-                        Declining refunds the tourist automatically.
+                        {b.amount_cents
+                          ? 'Declining refunds the tour payment automatically. '
+                          : 'Nothing was charged on the website. '}
+                        If they paid the US$5 deposit or a tour price directly,
+                        refund it by hand.
                       </p>
                       {b.note && (
                         <p className="mt-2 whitespace-pre-wrap rounded-md bg-zinc-50 px-3 py-2 text-xs text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">

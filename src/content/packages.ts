@@ -3,10 +3,13 @@
 // with the code, the type is the schema, and assertPackagesValid() runs at
 // module load so a broken entry fails `npm run build` instead of production.
 //
-// PRICE IS NOT STORED HERE. It is derived from amountCentsForHours(HOURS) in
-// lib/booking, which is the same function the booking action charges with. A
-// hardcoded "CA$40" in a card would be a promise the checkout can silently
-// stop keeping the first time the hourly rate moves.
+// PRICES live here, per package and per length (`priceUsd`); a package without
+// one is free. Nothing on the site charges them: the guide settles payment with
+// the guest in chat, and only the US$5 deposit (src/app/deposit) is paid online.
+// The FAQ answers in src/i18n/dictionaries (localHelp.faq, welcome.faq) spell the
+// prices and lengths out in words, and home.packages.body, tours.index.body and
+// some blog post CTAs name lengths, so change them there too, in all four
+// languages.
 //
 // PHOTO RULE — every `photo` below is one of the founder's own photographs
 // from /public/gallery, and each one has to actually show the thing the
@@ -15,25 +18,14 @@
 // See the provenance note at the top of src/app/explore/page.tsx.
 
 import {
-  amountCentsForHours,
-  CURRENCY,
+  FREE_TOUR_LENGTHS,
   GUEST_REQUESTS,
   MAX_BOOKING_HOURS,
   MIN_BOOKING_HOURS,
 } from '@/lib/booking'
 
-// Re-exported under a clearer name for the schema.org Offer on the detail
-// page, which wants an ISO 4217 code in upper case. Same constant the
-// checkout charges in, so the structured data cannot claim one currency while
-// Stripe bills another.
-export const CURRENCY_FOR_PACKAGES = CURRENCY.toUpperCase()
-
-// The tour length shown on cards and detail pages. During the free pilot
-// (FREE_TOURS in lib/booking) tourists pick a free 2 or 3 hour tour, so the
-// packages advertise the 3-hour default. Packages carry one itinerary per
-// length they have been written for (see ItineraryVariant); the ones still
-// describing the original four-hour day are deliberately left as-is until
-// the pilot's shape settles.
+// Fallback length for a package that sets neither `hours` nor `hoursRange`, and
+// the itinerary shown first when a package has more than one.
 export const PACKAGE_HOURS = 3
 
 // The tour length a card or detail page advertises for a package: its
@@ -122,6 +114,10 @@ export type TourPackage = {
   // package. Must be a length the booking engine sells, and must have an
   // itinerary written for it.
   hours?: number
+  // Price of the whole private tour (1–2 people, not per person) in whole US
+  // dollars, by length in hours. Absent means the tour is free. When set, it
+  // must price every length the package is sold at.
+  priceUsd?: Readonly<Record<number, number>>
   // Shortest first. More than one and the detail page shows a length toggle.
   itineraries: ItineraryVariant[]
   includes: string[]
@@ -151,6 +147,7 @@ export const packages: TourPackage[] = [
     summary:
       'Huaqiangbei is thousands of shops selling everything from smart gadgets to robots, drones and electronic parts, packed into building after building. It is crowded, loud and a lot to take in on your own. You don’t need to be into tech to enjoy it. Most people just want to see it once, and it helps to have someone who knows which floors to bother with.',
     hoursRange: [2, 3],
+    priceUsd: { 2: 30, 3: 40 },
     photo: '/gallery/huaqiangbei-electronic-world-night.webp',
     alt: 'The lit entrance of Huaqiang Electronic World at night, above the Huaqiangbei metro entrance',
     district: 'Futian',
@@ -270,7 +267,8 @@ export const packages: TourPackage[] = [
     tagline: "The old downtown, after the grills come out.",
     summary:
       "Dongmen Laojie is the old downtown, one of the oldest and best-known neighborhoods in Shenzhen. It's a tangle of busy pedestrian streets full of snack stalls, small shops and noise. Come hungry, eat what looks good, and walk it with someone who knows their way around.",
-    hoursRange: [2, 3],
+    hours: 2,
+    priceUsd: { 2: 10 },
     photo: '/gallery/dongmen-pagoda-street-night.webp',
     alt: 'The Dongmen pedestrian street at night, pagoda-roofed buildings lit above the crowd',
     district: 'Luohu',
@@ -316,50 +314,9 @@ export const packages: TourPackage[] = [
           },
         ],
       },
-      {
-        hours: 3,
-        title: "The Full Evening, with an Optional Arcade Stop",
-        beats: [
-          {
-            at: '0:00',
-            title: "Welcome to Dongmen",
-            body: "Meet your buddy and hear how Shenzhen's oldest commercial district got started, then set off.",
-          },
-          {
-            at: '0:20',
-            title: "The Main Pedestrian Street",
-            body: "The busiest part of Dongmen: shops, street performers and crowds.",
-          },
-          {
-            at: '0:50',
-            title: "Street Food",
-            body: "The food streets, full of local snacks and desserts. Buy and try whatever looks good, at your own pace.",
-          },
-          {
-            at: '1:30',
-            title: "Side Streets & Markets",
-            body: "Wander the side streets and local markets that a lot of visitors miss. Good for people-watching and photos.",
-          },
-          {
-            at: '2:00',
-            title: "Optional Arcade Stop",
-            body: "If you're up for it, we stop at a local arcade for claw machines, rhythm games or racing games. Game credits are optional, and you pay for them yourself.",
-          },
-          {
-            at: '2:30',
-            title: "Night Lights & Photo Walk",
-            body: "Neon signs, lit-up traditional rooflines, and some of the best photo spots in Dongmen.",
-          },
-          {
-            at: '3:00',
-            title: "Tour Ends",
-            body: "",
-          },
-        ],
-      },
     ],
     includes: [
-      "2–3 hours exploring Dongmen with a local guide",
+      "2 hours exploring Dongmen with a local guide",
       "Local recommendations on what to try, see, and photograph",
       "Help ordering food and translating when needed",
       "A flexible route based on your interests, pace, and appetite",
@@ -368,7 +325,7 @@ export const packages: TourPackage[] = [
     notIncluded: [
       "Food and drinks (you buy only what you'd like to try)",
       "Metro, taxi, or transportation costs",
-      "Arcade games or other optional activities",
+      "Any optional activities you choose",
     ],
     goodFor: [
       "🏙️ First-time visitors to Shenzhen",
@@ -389,7 +346,7 @@ export const packages: TourPackage[] = [
     kicker: 'Views & city lights',
     tagline:
       'The business district after dark, when the towers light up.',
-    hoursRange: [2, 3],
+    hours: 2,
     summary:
       "Futian is Shenzhen's business district, and it looks best at night. Once the sun goes down the towers light up, the giant LED screens come on, and the streets and plazas fill with people.\n\nThis walk takes you through it after dark: the lit-up skyscrapers, the public art, and the skyline views the city is known for.",
     photo: '/gallery/futian-cbd-street-night.webp',
@@ -435,55 +392,9 @@ export const packages: TourPackage[] = [
           },
         ],
       },
-      {
-        hours: 3,
-        title: '3-Hour Futian CBD + Coco Park Walk',
-        beats: [
-          {
-            at: '0:00',
-            title: "Meet in Futian CBD",
-            body: "Meet near Civic Center or Shenzhen Library. A quick introduction and a look at the route, then out into the lights.",
-          },
-          {
-            at: '0:20',
-            title: "The skyline walk begins",
-            body: "Walk through the new downtown, past some of the best-known towers, plazas and public spaces in the city.",
-          },
-          {
-            at: '0:50',
-            title: "Best photo spots",
-            body: "Stop at the best places in Futian for skyline views, architecture shots and night photos.",
-          },
-          {
-            at: '1:20',
-            title: "The heart of Shenzhen",
-            body: "Walk the city's central axis and hear how Shenzhen went from a small fishing village to one of the fastest-growing cities in the world.",
-          },
-          {
-            at: '1:50',
-            title: "Toward Coco Park",
-            body: "Leave the business district and walk over to Coco Park, where a lot of Shenzhen goes in the evening.",
-          },
-          {
-            at: '2:10',
-            title: "Coco Park at night",
-            body: "Outdoor streets, cafés, restaurants and bars. Plenty to photograph, and good people-watching.",
-          },
-          {
-            at: '2:40',
-            title: "A relaxed finish",
-            body: "Stop for a coffee, a dessert, a drink or a snack if you want one. If not, just hang around and get some recommendations before the tour ends.",
-          },
-          {
-            at: '3:00',
-            title: "Tour ends",
-            body: "You finish at Coco Park, with plenty of places to carry on the evening.",
-          },
-        ],
-      },
     ],
     includes: [
-      "2–3 hours with a local guide, no group",
+      "2 hours with a local guide, no group",
       "Walking route through Futian CBD's best night views",
       "Local stories about how Shenzhen grew",
       "Photo stops at major landmarks",
@@ -795,28 +706,63 @@ export const packages: TourPackage[] = [
 // Derived values and accessors
 // ---------------------------------------------------------------------------
 
-// The price of a package, from the same function the checkout charges with.
-export function packagePriceCents(): number {
-  return amountCentsForHours(PACKAGE_HOURS)
+// The lengths a package is sold at: its one fixed length, or every length on
+// offer. The booking forms and both server actions read this.
+export function packageLengths(pkg: Pick<TourPackage, 'hours'>): number[] {
+  return pkg.hours ? [pkg.hours] : FREE_TOUR_LENGTHS
 }
 
-// Formatted with an explicit currency prefix — "CA$40.00", not "$40.00".
-//
-// lib/booking's formatMoney() uses the en-CA locale, where CAD is the local
-// currency and so renders as a bare "$". That is correct inside the booking
-// flow, which a signed-in traveller reaches after seeing the rate spelled out.
-// It is not correct on a marketing page read by someone in Hong Kong, Tokyo or
-// London, where a bare "$" reads as US dollars and understates the price by
-// about a third. en-US formats CAD with the country prefix, which is the only
-// difference between the two calls.
-//
-// Same underlying cents either way — packagePriceCents() is the single source,
-// and it comes from the function the checkout charges with.
-export function packagePrice(): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: CURRENCY.toUpperCase(),
-  }).format(packagePriceCents() / 100)
+// Whole-tour price in US dollars for one length; 0 is a free tour.
+export function packagePriceUsd(
+  pkg: Pick<TourPackage, 'priceUsd'>,
+  hours: number,
+): number {
+  return pkg.priceUsd?.[hours] ?? 0
+}
+
+export function isPaidPackage(pkg: Pick<TourPackage, 'priceUsd'>): boolean {
+  return pkg.priceUsd !== undefined
+}
+
+// "US$30", or the locale's word for free. Always US$, never a bare "$", which
+// someone in Hong Kong or Toronto would read as their own dollar.
+export function formatUsd(usd: number, common: { free: string }): string {
+  return usd === 0 ? common.free : `US$${usd}`
+}
+
+// The one-line price for a card: "US$30–40", "US$10" or "Free".
+export function packagePriceLabel(
+  pkg: Pick<TourPackage, 'priceUsd' | 'hours'>,
+  common: { free: string },
+): string {
+  const prices = packageLengths(pkg).map((h) => packagePriceUsd(pkg, h))
+  const min = Math.min(...prices)
+  const max = Math.max(...prices)
+  return min === max ? formatUsd(min, common) : `US$${min}–${max}`
+}
+
+// For the staff and guest emails, which are always in English.
+export function packagePriceForEmail(
+  pkg: Pick<TourPackage, 'priceUsd'>,
+  hours: number,
+): string {
+  const usd = packagePriceUsd(pkg, hours)
+  return usd === 0 ? 'free' : `US$${usd} for the whole tour (1–2 people)`
+}
+
+// The same, spelled out per length for a package whose lengths are priced
+// differently: "2 hours US$30", "3 hours US$40". Empty for the others.
+export function packagePriceByLength(
+  pkg: Pick<TourPackage, 'priceUsd' | 'hours'>,
+  common: { free: string; hours: string },
+): { hours: number; label: string; price: string }[] {
+  const lengths = packageLengths(pkg)
+  if (!isPaidPackage(pkg) || lengths.length < 2) return []
+  return lengths.map((h) => ({
+    hours: h,
+    label: common.hours.replace('{n}', String(h)),
+    price: formatUsd(packagePriceUsd(pkg, h), common),
+  }))
 }
 
 export function featuredPackage(): TourPackage {
@@ -914,6 +860,19 @@ export function assertPackagesValid(
       }
       if (!pkg.itineraries.some((v) => v.hours === pkg.hours)) {
         fail(slug, `is sold at ${pkg.hours} hours but has no itinerary for that length`)
+      }
+    }
+
+    if (pkg.priceUsd) {
+      const sold = packageLengths(pkg)
+      for (const h of sold) {
+        const usd = pkg.priceUsd[h]
+        if (!Number.isInteger(usd) || usd <= 0) {
+          fail(slug, `has no whole-dollar price for its ${h}-hour tour`)
+        }
+      }
+      if (Object.keys(pkg.priceUsd).some((h) => !sold.includes(Number(h)))) {
+        fail(slug, 'prices a length it is not sold at')
       }
     }
 

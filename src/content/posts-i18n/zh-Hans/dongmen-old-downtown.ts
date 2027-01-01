@@ -80,7 +80,7 @@ export const dongmenOldDowntown: LocalizedPost = {
     {
       k: 'cta',
       label: '预约东门老街漫步',
-      sub: '两小时或三小时，一条小吃街接一条小吃街地吃，身边的伙伴知道哪些窗口值得等。',
+      sub: '两个小时，一条小吃街接一条小吃街地吃，身边的伙伴知道哪些窗口值得等。',
     },
   ],
   faq: [

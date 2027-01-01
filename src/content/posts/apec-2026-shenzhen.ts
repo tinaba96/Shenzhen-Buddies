@@ -206,7 +206,7 @@ export const apec2026Shenzhen: Post = {
     { k: 'h2', text: 'How we can help that week' },
     {
       k: 'p',
-      text: 'Shenzhen Buddies pairs visitors with a local for two or three hours, free during our pilot. The buddy sets up your payment apps, orders your dinner and sees you onto the right train back. In APEC week we expect it to be one of four things.',
+      text: 'Shenzhen Buddies pairs visitors with a local for two or three hours. Most tours are free during our pilot. The buddy sets up your payment apps, orders your dinner and sees you onto the right train back. In APEC week we expect it to be one of four things.',
     },
     {
       k: 'ul',

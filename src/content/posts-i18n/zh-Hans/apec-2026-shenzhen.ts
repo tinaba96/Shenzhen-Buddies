@@ -118,7 +118,7 @@ export const apec2026Shenzhen: LocalizedPost = {
     { k: 'h2', text: '开会那几天我们能帮什么' },
     {
       k: 'p',
-      text: 'Shenzhen Buddies 给来深圳的人配一个本地伙伴，两到三个小时，试运营期间免费。伙伴帮你把支付 App 设置好、点晚饭，回程也不会让你坐错车。APEC 期间来找我们的，估计不外乎下面四种。',
+      text: 'Shenzhen Buddies 给来深圳的人配一个本地伙伴，两到三个小时，试运营期间大部分行程免费。伙伴帮你把支付 App 设置好、点晚饭，回程也不会让你坐错车。APEC 期间来找我们的，估计不外乎下面四种。',
     },
     {
       k: 'ul',

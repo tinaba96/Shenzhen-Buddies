@@ -9,6 +9,12 @@ import {
 } from '@/lib/availability'
 import { cancelBookingByTourist, resolveBookingById } from '@/lib/bookings'
 import { logBookingConsent } from '@/lib/consent'
+import {
+  getPackage,
+  isPaidPackage,
+  packageLengths,
+  packagePriceForEmail,
+} from '@/content/packages'
 import { POLICY_VERSION } from '@/lib/policy'
 import {
   ACTIVE_BOOKING_STATUSES,
@@ -139,15 +145,19 @@ export async function cancelOwnBooking(formData: FormData) {
   redirect(`/guide?cancelled=1&refund_cents=${result.refundCents}`)
 }
 
-function fail(message: string, day?: string): never {
+function fail(message: string, day?: string, pkgSlug?: string): never {
   const dayParam = day ? `&day=${encodeURIComponent(day)}` : ''
-  redirect(`/guide?error=${encodeURIComponent(message)}${dayParam}`)
+  const pkgParam = pkgSlug ? `&package=${pkgSlug}` : ''
+  redirect(`/guide?error=${encodeURIComponent(message)}${dayParam}${pkgParam}`)
 }
 
 export async function requestBooking(formData: FormData) {
   if (!isSingleGuideMode()) redirect('/browse')
 
   const day = String(formData.get('day') ?? '')
+  // The experience the form was opened for, if any. It sets which lengths are
+  // allowed and what the emails say it costs.
+  const pkg = getPackage(String(formData.get('package') ?? ''))
 
   const supabase = await createSupabaseServerClient()
   const {
@@ -158,7 +168,9 @@ export async function requestBooking(formData: FormData) {
   if (!user) {
     redirect(
       `/login?next=${encodeURIComponent(
-        /^\d{4}-\d{2}-\d{2}$/.test(day) ? `/guide?day=${day}` : '/guide',
+        /^\d{4}-\d{2}-\d{2}$/.test(day)
+          ? `/guide?day=${day}${pkg ? `&package=${pkg.slug}` : ''}`
+          : '/guide',
       )}`,
     )
   }
@@ -183,16 +195,16 @@ export async function requestBooking(formData: FormData) {
   if (day < todayInShenzhen()) {
     fail(e.pastDay)
   }
-  // Free tours ask for a review in return; the checkbox is required in the
+  // We ask every guest for a review; the checkbox is required in the
   // form, this catches a request sent without it.
   if (FREE_TOURS && formData.get('review_pledge') !== 'yes') {
-    fail(t.request.errors.pledge, day)
+    fail(t.request.errors.pledge, day, pkg?.slug)
   }
 
   const startHour = Number(formData.get('start_hour'))
   const duration = Number(formData.get('duration'))
   if (!Number.isInteger(startHour) || startHour < 0 || startHour > 23) {
-    fail(e.startTime, day)
+    fail(e.startTime, day, pkg?.slug)
   }
   if (
     !Number.isInteger(duration) ||
@@ -202,13 +214,16 @@ export async function requestBooking(formData: FormData) {
     fail(
       fill(e.lengthRange, { min: MIN_BOOKING_HOURS, max: MAX_BOOKING_HOURS }),
       day,
+      pkg?.slug,
     )
   }
-  // Free pilot: only the fixed package lengths, not any value in the range.
-  if (FREE_TOURS && !FREE_TOUR_LENGTHS.includes(duration)) {
+  // Only the lengths this experience is sold at, not any value in the range.
+  const lengths = pkg ? packageLengths(pkg) : FREE_TOUR_LENGTHS
+  if (FREE_TOURS && !lengths.includes(duration)) {
     fail(
-      fill(e.freeLengths, { lengths: FREE_TOUR_LENGTHS.join(e.or) }),
+      fill(e.freeLengths, { lengths: lengths.join(e.or) }),
       day,
+      pkg?.slug,
     )
   }
   const endHour = startHour + duration
@@ -262,7 +277,7 @@ export async function requestBooking(formData: FormData) {
       }[]
     >()
   if (myUpcomingError) {
-    fail(e.checkBookings, day)
+    fail(e.checkBookings, day, pkg?.slug)
   }
   const live = (myUpcoming ?? []).find((b) => isLiveBooking(b, Date.now()))
   if (live) {
@@ -292,6 +307,7 @@ export async function requestBooking(formData: FormData) {
         locale,
       ),
       day,
+      pkg?.slug,
     )
   }
 
@@ -304,7 +320,7 @@ export async function requestBooking(formData: FormData) {
     .eq('day', day)
     .returns<AvailabilityWindow[]>()
   if (!windows?.length) {
-    fail(e.notAvailable, day)
+    fail(e.notAvailable, day, pkg?.slug)
   }
 
   const { data: activeBookings, error: activeError } = await admin
@@ -314,7 +330,7 @@ export async function requestBooking(formData: FormData) {
     .in('status', ACTIVE_BOOKING_STATUSES)
     .returns<{ start_hour: number; end_hour: number }[]>()
   if (activeError) {
-    fail(e.checkAvailability, day)
+    fail(e.checkAvailability, day, pkg?.slug)
   }
   const dayBookings = activeBookings ?? []
 
@@ -323,6 +339,7 @@ export async function requestBooking(formData: FormData) {
     fail(
       fill(e.slotTaken, { range: formatHourRange(startHour, endHour) }),
       day,
+      pkg?.slug,
     )
   }
 
@@ -347,17 +364,17 @@ export async function requestBooking(formData: FormData) {
     // 23P01 = exclusion constraint violation: someone grabbed those hours
     // (or ones within the gap) between our check and the insert.
     if (error?.code === '23P01') {
-      fail(e.justBooked, day)
+      fail(e.justBooked, day, pkg?.slug)
     }
     // SB001 = the bookings_one_at_a_time trigger, 23505 = the per-day
     // unique index: this tourist's other request landed first (two tabs).
     if (error?.code === 'SB001' || error?.code === '23505') {
-      fail(e.alreadyBooked, day)
+      fail(e.alreadyBooked, day, pkg?.slug)
     }
     // Anything else is a database error: log it for us, and show the tourist
     // a sentence in their language rather than Postgres's English.
     console.error('Booking insert failed:', error)
-    fail(e.createFailed, day)
+    fail(e.createFailed, day, pkg?.slug)
   }
 
   // Record the tourist's agreement to the Terms + Cancellation Policy (booking
@@ -378,6 +395,13 @@ export async function requestBooking(formData: FormData) {
       .from('bookings')
       .update({ status: 'pending' })
       .eq('id', booking.id)
+    // What the tour costs, for the emails. The site charges none of it.
+    const tourLines = pkg
+      ? [
+          `Experience: ${pkg.title} (${pkg.cn})`,
+          `Price: ${packagePriceForEmail(pkg, duration)}`,
+        ]
+      : ['Experience: not picked — ask them, the price depends on it']
     // Guide first, so the admin email can say whether the guide was reached.
     const guideNotified = await notifyGuide(
       `New booking request — ${formatDay(day)}, ${formatHourRange(startHour, endHour)}`,
@@ -386,7 +410,11 @@ export async function requestBooking(formData: FormData) {
         '',
         `Day: ${formatDay(day)}`,
         `Time: ${formatHourRange(startHour, endHour)} (${duration} hours)`,
+        ...tourLines,
         note ? `Note: ${note}` : 'Note: —',
+        '',
+        `Once the plan is agreed, send them the US$5 deposit link: ${siteUrl()}/deposit`,
+        'The deposit is returned to them after the tour.',
         '',
         'Approve or decline it on your dashboard:',
         `${siteUrl()}/guide`,
@@ -397,12 +425,13 @@ export async function requestBooking(formData: FormData) {
       subject: `New booking request — ${formatDay(day)}, ${formatHourRange(startHour, endHour)}`,
       text: [
         FREE_TOURS
-          ? 'A new booking request is waiting for review. (Free pilot — no payment taken.)'
+          ? 'A new booking request is waiting for review. (No payment taken on the website.)'
           : 'A new booking request is waiting for review. (Payment is disabled — no Stripe key configured.)',
         '',
         `Tourist: ${myProfile.display_name} (${user.email ?? 'no email'})`,
         `Day: ${formatDay(day)}`,
         `Time: ${formatHourRange(startHour, endHour)} (${duration} hours)`,
+        ...tourLines,
         note ? `Note: ${note}` : 'Note: —',
         '',
         describeGuideNotify(guideNotified),
@@ -419,10 +448,14 @@ export async function requestBooking(formData: FormData) {
           '',
           `Day: ${formatDay(day)}`,
           `Time: ${formatHourRange(startHour, endHour)} (${duration} hours)`,
+          ...(pkg ? tourLines : []),
+          pkg && isPaidPackage(pkg)
+            ? 'You settle with your buddy how to pay for the tour.'
+            : '',
           note ? `Your note: ${note}` : '',
           '',
           FREE_TOURS
-            ? 'We’ll confirm your day by email within 3 business days. The tour is free — there’s nothing to pay.'
+            ? 'We’ll confirm your day by email within 3 business days. There is nothing to pay yet. Every tour takes a US$5 deposit: your buddy sends you the link once you have agreed the plan, and the deposit comes back to you after the tour.'
             : 'We’ll confirm your day by email within 3 business days. If we can’t confirm it, you’ll be refunded in full.',
           `Cancellation policy: ${siteUrl()}/cancellation`,
           '',

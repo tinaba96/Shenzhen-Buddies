@@ -2,9 +2,14 @@
 
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { getPackage } from '@/content/packages'
+import {
+  getPackage,
+  isPaidPackage,
+  packageLengths,
+  packagePriceForEmail,
+} from '@/content/packages'
 import { getI18n } from '@/i18n/server'
-import { FREE_TOUR_LENGTHS, FREE_TOURS, GUEST_REQUESTS } from '@/lib/booking'
+import { FREE_TOURS, GUEST_REQUESTS } from '@/lib/booking'
 import { adminEmails, siteUrl } from '@/lib/config'
 import { sendEmail } from '@/lib/email'
 import { describeGuideNotify, notifyGuide } from '@/lib/notify'
@@ -82,12 +87,11 @@ export async function submitTourRequest(
     if ((values[key] ?? '').length > MAX[key]) return fail('long')
   }
 
-  // Length: fixed packages carry their own; the rest offer the pilot lengths,
-  // the same rule /guide uses.
-  const allowed = pkg.hours ? [pkg.hours] : FREE_TOUR_LENGTHS
+  // Only the lengths this package is sold at, the same rule /guide uses.
+  const allowed = packageLengths(pkg)
   const hours = Number(formData.get('hours'))
   if (!Number.isInteger(hours) || !allowed.includes(hours)) return fail('hours')
-  // Free tours ask for a review in return (the checkbox is also required
+  // We ask every guest for a review (the checkbox is also required
   // in the browser; this catches a request sent without the form).
   if (FREE_TOURS && values.review_pledge !== 'yes') return fail('pledge')
 
@@ -140,6 +144,7 @@ export async function submitTourRequest(
   const details = [
     `Experience: ${pkg.title} (${pkg.cn})`,
     `Length: ${hours} hours`,
+    `Price: ${packagePriceForEmail(pkg, hours)}`,
     `When: ${preferredDates || 'not given — ask them'}`,
     `Name: ${name}`,
     ...contactLines,
@@ -158,6 +163,9 @@ export async function submitTourRequest(
       `${name} asked for a tour. No account, no slot — please reach out on the contact below and settle the day and time together.`,
       '',
       ...details,
+      '',
+      `Once the plan is agreed, send them the US$5 deposit link: ${base}/deposit`,
+      'The deposit is returned to them after the tour.',
       '',
       `Experience page: ${base}/tours/${pkg.slug}`,
     ].join('\n'),
@@ -190,7 +198,8 @@ export async function submitTourRequest(
         '',
         preferredDates ? `You mentioned: ${preferredDates}` : '',
         '',
-        `Nothing to pay — tours are free during our pilot.`,
+        `Price: ${packagePriceForEmail(pkg, hours)}.${isPaidPackage(pkg) ? ' You settle with your buddy how to pay it.' : ''}`,
+        'Every tour takes a US$5 deposit. Your buddy sends you the link once you have agreed the plan, and the deposit comes back to you after the tour.',
         `Questions in the meantime: ${base}/contact`,
         '',
         '— Shenzhen Buddies',

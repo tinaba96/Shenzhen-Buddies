@@ -3,7 +3,10 @@ import Link from 'next/link'
 import { focusFor } from '@/content/gallery'
 import {
   defaultItinerary,
+  isPaidPackage,
   packageHoursLabel,
+  packagePriceByLength,
+  packagePriceLabel,
   type PackageAccent,
   type TourPackage,
 } from '@/content/packages'
@@ -65,7 +68,6 @@ type Props = {
   // show a taxi driver. Chinese and Japanese titles already say it, in their
   // own script, so on those pages the badge would only repeat the title.
   locale: Locale
-  price: string
   // 'featured' is the wide two-column treatment used once per page. 'standard'
   // is the grid tile.
   variant?: 'featured' | 'standard'
@@ -79,7 +81,6 @@ export function PackageCard({
   pkg,
   t,
   locale,
-  price,
   variant = 'standard',
   featuredLabel,
   eager = false,
@@ -89,6 +90,9 @@ export function PackageCard({
   // part of itself to keep. See `focus` in gallery.ts.
   const focus = focusFor(pkg.photo)
   const href = `/tours/${pkg.slug}`
+  const price = packagePriceLabel(pkg, t.common)
+  const paid = isPaidPackage(pkg)
+  const byLength = packagePriceByLength(pkg, t.common)
 
   if (variant === 'featured') {
     return (
@@ -168,10 +172,24 @@ export function PackageCard({
 
             <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-7">
               <div>
-                <p className="text-2xl font-semibold tracking-tight">{price}</p>
-                {price !== t.common.free && (
-                  <p className="text-xs text-zinc-500">{t.common.perPerson}</p>
+                {byLength.length > 0 ? (
+                  <ul className="space-y-0.5">
+                    {byLength.map((l) => (
+                      <li key={l.hours} className="flex items-baseline gap-2">
+                        <span className="text-2xl font-semibold tracking-tight">
+                          {l.price}
+                        </span>
+                        <span className="text-sm text-zinc-500">{l.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-2xl font-semibold tracking-tight">{price}</p>
                 )}
+                {paid && (
+                  <p className="mt-1 text-xs text-zinc-500">{t.common.wholeTour}</p>
+                )}
+                <p className="mt-1 text-xs text-zinc-500">{t.common.depositShort}</p>
               </div>
               <Link
                 href={href}
@@ -239,11 +257,17 @@ export function PackageCard({
           <span>{pkg.district}</span>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
-          <span className="text-lg font-semibold tracking-tight">{price}</span>
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+          <div className="min-w-0">
+            <p className="text-lg font-semibold tracking-tight">{price}</p>
+            {paid && (
+              <p className="text-[11px] text-zinc-500">{t.common.wholeTour}</p>
+            )}
+            <p className="text-[11px] text-zinc-500">{t.common.depositShort}</p>
+          </div>
           <Link
             href={href}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 transition group-hover:gap-2.5 dark:text-white"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-zinc-900 transition group-hover:gap-2.5 dark:text-white"
           >
             {t.common.seeDetails}
             <Arrow />

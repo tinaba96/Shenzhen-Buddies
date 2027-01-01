@@ -8,7 +8,7 @@ import { paypalConfigured } from '@/lib/paypal'
 import { supportConfigured } from '@/lib/support'
 import { startDonationCheckout } from './actions'
 
-// The tours are free during the pilot; this page is how anyone — before,
+// Most tours are free during the pilot; this page is how anyone — before,
 // after, or without a booking — can chip in to keep it running. Linked from
 // the footer and the booking page. Page copy and the <title>/description
 // follow the visitor's language (t.donate, t.seo.donate).

@@ -140,7 +140,7 @@ export const shenzhenAfterDark: Post = {
     {
       k: 'cta',
       label: 'Spend the evening with someone who lives here',
-      sub: 'Two or three hours under the towers after dark, or two along the water in Shekou. Your call.',
+      sub: 'Two hours under the towers after dark, or two along the water in Shekou. Your call.',
     },
   ],
   faq: [

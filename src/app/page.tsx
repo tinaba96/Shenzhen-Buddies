@@ -5,7 +5,6 @@ import { ServiceCard } from '@/components/ServiceCard'
 import { galleryItems } from '@/content/gallery'
 import { localizeGalleryItem } from '@/content/gallery-i18n'
 import { postHero } from '@/content/post-hero'
-import { packagePrice } from '@/content/packages'
 import {
   localizedFeaturedPackage,
   localizedOtherPackages,
@@ -15,7 +14,6 @@ import { SERVICE_RATE_FROM_USD, services } from '@/content/services'
 import { hasPostTranslation, localizePosts } from '@/content/posts-i18n'
 import type { Dictionary } from '@/i18n'
 import { getI18n } from '@/i18n/server'
-import { FREE_TOURS } from '@/lib/booking'
 import { isSingleGuideMode } from '@/lib/config'
 import { latestReviews } from '@/lib/latest-reviews'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
@@ -142,7 +140,7 @@ function Hero({
             the primary path is now the experience catalogue. */}
         {!loggedIn && (
           <p className="mt-6 text-xs text-white/70">
-            {t.common.freeDuringPilot}
+            {t.common.mostToursFree}
             {sep}
             <Link href="/signup?as=tourist" className="underline hover:text-white">
               {t.common.findALocal}
@@ -266,8 +264,6 @@ function Ticker({ locale }: { locale: Locale }) {
 async function Packages({ locale, t }: { locale: Locale; t: Dictionary }) {
   const featured = localizedFeaturedPackage(locale)
   const rest = localizedOtherPackages(locale)
-  // Free pilot: the cards show a localized "Free" instead of a money amount.
-  const price = FREE_TOURS ? t.common.free : packagePrice()
 
   return (
     <section className="relative border-b border-zinc-200 dark:border-zinc-800">
@@ -291,7 +287,7 @@ async function Packages({ locale, t }: { locale: Locale; t: Dictionary }) {
             {t.home.packages.body}
           </p>
           <p className="mt-3 text-sm text-zinc-500">
-            {t.home.packages.priceNote.replace('{price}', price)}
+            {t.home.packages.priceNote}
           </p>
         </div>
 
@@ -300,7 +296,6 @@ async function Packages({ locale, t }: { locale: Locale; t: Dictionary }) {
             pkg={featured}
             t={t}
             locale={locale}
-            price={price}
             variant="featured"
             featuredLabel={t.home.packages.featuredLabel}
             eager
@@ -310,7 +305,7 @@ async function Packages({ locale, t }: { locale: Locale; t: Dictionary }) {
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((pkg) => (
             <li key={pkg.slug} className="sb-rise">
-              <PackageCard pkg={pkg} t={t} locale={locale} price={price} />
+              <PackageCard pkg={pkg} t={t} locale={locale} />
             </li>
           ))}
         </ul>

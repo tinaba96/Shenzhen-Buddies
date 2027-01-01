@@ -7,14 +7,16 @@ export const cancellationEn: CancellationCopy = {
   seo: {
     title: 'Cancellation & Refund Policy — Shenzhen Buddies',
     description:
-      'How cancellations and refunds work for Shenzhen Buddies guide bookings: full refund before confirmation, then a clear 72h / 24h tiered policy.',
+      'How cancellations and refunds work for Shenzhen Buddies tours: when you get the US$5 deposit back, and the rules for tours paid for at checkout on the website.',
   },
   title: <>Cancellation &amp; Refund Policy</>,
   effective: (date) => <>Effective {date}</>,
   lead: (
     <>
       Plans change — here&apos;s exactly what you get back when you cancel
-      a guide booking, in plain language.
+      a guide booking, in plain language. The US$5 deposit, and any tour price
+      you paid directly to us or your guide, follow section 9. The table and
+      sections 1–4 are for tours paid for at checkout on this website.
     </>
   ),
   table: { when: <>When you cancel</>, refund: <>Refund</> },
@@ -145,42 +147,62 @@ export const cancellationEn: CancellationCopy = {
       title: '8. Currency & pricing',
       body: (
         <p>
-          During our free pilot, tours are offered at no charge — a
-          cancellation simply frees the time slot, and there is nothing to
-          refund. When tours are paid: all bookings and refunds are
-          processed in Canadian dollars (CAD), tours are priced at a flat
-          rate per hour shown at checkout, and your card issuer may apply
-          its own currency conversion or fees, which are outside our
-          control.
+          During our pilot, most tours are free. Where a tour has a price,
+          its page shows it in US dollars, and you agree with us or your
+          guide how to pay it. When a tour is paid for at checkout on the
+          website instead, bookings and refunds are processed in Canadian
+          dollars (CAD) at the flat hourly rate shown there. Your card issuer
+          may apply its own currency conversion or fees, which are outside
+          our control.
         </p>
       ),
     },
     {
-      title: '9. Reservation deposits',
+      title: '9. Deposits and tour prices paid directly',
       body: (
         <>
           <p>
-            If we ask you to pay a reservation deposit, sections 1–4, 6 and 8
-            do not apply to it. These rules apply instead:
+            Every tour takes a US$5 reservation deposit, paid through a link
+            we or your guide send once the plan is agreed. Sections 1–4, 6
+            and 8 do not apply to it. These rules apply instead:
           </p>
           <ul className="ml-5 list-disc space-y-1">
+            <li>
+              after your tour takes place: <strong>full refund</strong>;
+            </li>
             <li>
               if we can&apos;t confirm your day, or we or your guide cancel:{' '}
               <strong>full refund</strong>;
             </li>
             <li>
-              if you cancel 48 hours or more before the scheduled start time
-              (Shenzhen time, UTC+8): <strong>full refund</strong>;
+              if you cancel before your day is confirmed:{' '}
+              <strong>full refund</strong>;
             </li>
             <li>
-              if you cancel less than 48 hours before, or don&apos;t show up:{' '}
-              <strong>no refund</strong>.
+              if your day is confirmed and you cancel 48 hours or more before
+              the scheduled start time (Shenzhen time, UTC+8):{' '}
+              <strong>full refund</strong>;
+            </li>
+            <li>
+              if your day is confirmed and you cancel less than 48 hours
+              before, or don&apos;t show up: <strong>no refund</strong>.
             </li>
           </ul>
           <p>
+            If you have already paid a tour price directly to us or your
+            guide, the same rules decide whether you get it back when a tour
+            is cancelled. Once the tour has taken place, only the deposit is
+            returned.
+          </p>
+          <p>
+            You and your guide can also agree on something more generous in
+            chat.
+          </p>
+          <p>
             Deposits are charged and refunded in the currency shown on the
-            deposit page. To cancel, email us at <MailLink /> or message us
-            where you arranged the trip.
+            deposit page. To cancel, use the Cancel button if you booked with
+            an account on this website, email us at <MailLink />, or message
+            us where you arranged the trip.
           </p>
         </>
       ),

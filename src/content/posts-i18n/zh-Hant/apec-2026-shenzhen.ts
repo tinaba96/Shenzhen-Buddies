@@ -118,7 +118,7 @@ export const apec2026Shenzhen: LocalizedPost = {
     { k: 'h2', text: '那一週我們幫到甚麼' },
     {
       k: 'p',
-      text: 'Shenzhen Buddies 會安排一位本地人陪你兩至三小時，試營運期間免費。夥伴替你設定好付款 App、叫晚飯，確保你回程搭對車。APEC 那一週，我們估計找上門的大概是以下四種人。',
+      text: 'Shenzhen Buddies 會安排一位本地人陪你兩至三小時，試營運期間大部分行程免費。夥伴替你設定好付款 App、叫晚飯，確保你回程搭對車。APEC 那一週，我們估計找上門的大概是以下四種人。',
     },
     {
       k: 'ul',

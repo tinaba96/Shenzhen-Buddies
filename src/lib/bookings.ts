@@ -110,6 +110,8 @@ export async function resolveBookingById(
           `Guide: ${guideName}`,
           `When: ${when}`,
           '',
+          'Every tour takes a US$5 deposit. If you have not paid it yet, your guide will send you the link once you have agreed the plan. The deposit comes back to you after the tour.',
+          '',
           `See your bookings: ${siteUrl()}/guide`,
           `Want to plan the day together? Use the "Message ${guideName.split(' ')[0]}" button on your booking there to chat with ${guideName} directly.`,
           '',
@@ -133,6 +135,7 @@ export async function resolveBookingById(
         text: [
           `Unfortunately we couldn't confirm your request for ${when}.`,
           ...(refundLine ? [refundLine] : []),
+          'If you paid the US$5 deposit, or paid us or your guide directly for the tour, you get it back in full.',
           '',
           'The time slot has been freed up — please pick another day or time.',
           '',
@@ -159,7 +162,8 @@ export async function resolveBookingById(
     await notifyGuide(
       `Booking declined — ${when}`,
       [
-        `The booking request for ${when} was declined and the tourist refunded.`,
+        `The booking request for ${when} was declined. ${refunded ? 'The tour payment was refunded.' : 'Nothing was charged on the website.'}`,
+        'If they paid the US$5 deposit or a tour price directly, refund it in full by hand. The deposit is in Stripe or PayPal.',
         'That time slot is free again.',
         '',
         `See your bookings: ${siteUrl()}/guide`,
@@ -205,6 +209,8 @@ export async function cancelBookingByTourist(
   }
 
   const hoursUntil = hoursUntilTourStart(booking.day, booking.start_hour, Date.now())
+  // Same gate as the Cancel button: a tour that has started can't be cancelled.
+  if (hoursUntil <= 0) return { error: 'closed' }
   const refundPercent = cancellationRefundPercent(booking.status, hoursUntil)
   const refundCents =
     booking.amount_cents != null
@@ -255,8 +261,26 @@ export async function cancelBookingByTourist(
     refundCents > 0
       ? `Refund: ${formatMoney(refundCents, booking.currency ?? undefined)} (${refundPercent}%).`
       : !booking.amount_cents
-        ? 'This was a free booking — nothing was charged.'
+        ? 'Nothing was charged on the website for this booking.'
         : 'No refund applies under the cancellation policy.'
+
+  // The deposit is not on the booking, so nothing here refunds it: the guest is
+  // told the rule (section 9 of /cancellation) and the team refunds by hand.
+  // The 48 hours only start to count once the day is confirmed. A tour price
+  // paid directly to the guide follows the same rule.
+  const unconfirmed = booking.status === 'pending'
+  const directRefundDue = unconfirmed || hoursUntil >= 48
+  const reason = unconfirmed
+    ? 'before the day was confirmed'
+    : directRefundDue
+      ? 'at least 48 hours before the start'
+      : 'less than 48 hours before the start'
+  const depositText = directRefundDue
+    ? `If you paid the US$5 deposit, or paid us or your guide directly for the tour, you get it back in full, because you cancelled ${reason}.`
+    : `You cancelled ${reason}, so the US$5 deposit, and anything you paid us or your guide directly for the tour, is not refunded unless you and your guide agree otherwise in chat.`
+  const depositStaffText = directRefundDue
+    ? `Deposit and tour price: if they paid either one, refund it by hand (cancelled ${reason}). The deposit is in Stripe or PayPal.`
+    : `Deposit and tour price: no refund due (cancelled ${reason}), unless the guide agreed otherwise in chat.`
 
   const { data: touristAuth } = await admin.auth.admin.getUserById(touristId)
   if (touristAuth?.user?.email) {
@@ -267,6 +291,7 @@ export async function cancelBookingByTourist(
         `Your booking for ${when} has been cancelled.`,
         refundText,
         refundCents > 0 ? 'Refunds take a few business days to appear.' : '',
+        depositText,
         '',
         `Book another day: ${siteUrl()}/guide`,
       ]
@@ -280,6 +305,7 @@ export async function cancelBookingByTourist(
     [
       `A tourist cancelled their booking for ${when}.`,
       'That time slot is free again.',
+      depositStaffText,
       '',
       `See your bookings: ${siteUrl()}/guide`,
     ].join('\n'),
@@ -291,6 +317,7 @@ export async function cancelBookingByTourist(
     text: [
       `A tourist cancelled their booking for ${when}.`,
       refundText,
+      depositStaffText,
       'That time slot is free again.',
       '',
       describeGuideNotify(guideNotified),

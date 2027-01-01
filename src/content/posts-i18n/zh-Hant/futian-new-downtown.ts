@@ -98,7 +98,7 @@ export const futianNewDowntown: LocalizedPost = {
     {
       k: 'cta',
       label: '預約福田夜色天際線',
-      sub: '跟一個熟路線、也知道幾點出發的夥伴，天黑之後在商務區走兩至三小時。',
+      sub: '跟一個熟路線、也知道幾點出發的夥伴，天黑之後在商務區走兩小時。',
     },
   ],
   faq: [

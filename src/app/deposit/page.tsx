@@ -7,9 +7,9 @@ import { DepositPayPal } from './DepositPayPal'
 import { startDepositCheckout } from './actions'
 
 // The US$5 trip reservation deposit, for tourists who have agreed a trip with
-// us. Unlisted: not linked anywhere, not in the sitemap and noindexed, because
-// the public pages still promise "no card, no deposit" during the free pilot.
-// We send the link by hand. English only for now, like the services pages.
+// us. Every tour takes it, and it is returned after the tour. Unlisted: not
+// linked anywhere, not in the sitemap and noindexed, because it only makes
+// sense once a plan is agreed. The guide sends the link by hand. English only for now, like the services pages.
 export const metadata: Metadata = {
   title: 'Reservation deposit',
   robots: { index: false, follow: false },
@@ -76,7 +76,8 @@ export default async function DepositPage({ searchParams }: Props) {
           <div className="mt-6 space-y-4 text-zinc-600 dark:text-zinc-400">
             <p>
               Your payment went through. We will be in touch shortly to
-              confirm the details of your trip.
+              confirm the details of your trip. You get the deposit back after
+              the tour.
             </p>
             <p>
               <Link href="/" className="underline underline-offset-2">
@@ -87,7 +88,8 @@ export default async function DepositPage({ searchParams }: Props) {
         ) : (
           <>
             <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-              A small deposit holds your day with Bryan. You pay securely{' '}
+              A small deposit holds your day with Bryan, and you get it back
+              after the tour. You pay securely{' '}
               {paypalClientId ? 'by card or PayPal.' : <>by card on Stripe&apos;s checkout page.</>}
             </p>
 
@@ -99,17 +101,22 @@ export default async function DepositPage({ searchParams }: Props) {
               </h2>
               <ul className="mt-3 space-y-3">
                 <li>
+                  <span className="font-semibold">Full refund</span> after your
+                  tour takes place.
+                </li>
+                <li>
                   <span className="font-semibold">Full refund</span> if we
                   cannot confirm your requested date or if we cancel the tour.
                 </li>
                 <li>
                   <span className="font-semibold">Full refund</span> if you
-                  cancel at least 48 hours before your scheduled tour (Shenzhen
-                  time).
+                  cancel before your date is confirmed, or at least 48 hours
+                  before your scheduled tour (Shenzhen time).
                 </li>
                 <li>
-                  <span className="font-semibold">No refund</span> if you cancel
-                  less than 48 hours before the tour or do not show up.
+                  <span className="font-semibold">No refund</span> if your
+                  date is confirmed and you cancel less than 48 hours before
+                  the tour or do not show up.
                 </li>
               </ul>
             </section>

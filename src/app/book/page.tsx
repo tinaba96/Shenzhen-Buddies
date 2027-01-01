@@ -3,14 +3,21 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { GuestRequestForm } from '@/components/GuestRequestForm'
 import { focusFor } from '@/content/gallery'
-import { packageHoursLabel } from '@/content/packages'
+import {
+  formatUsd,
+  isPaidPackage,
+  packageHoursLabel,
+  packageLengths,
+  packagePriceLabel,
+  packagePriceUsd,
+} from '@/content/packages'
 import {
   localizedPackage,
   localizedPackages,
 } from '@/content/packages-i18n'
 import { fill } from '@/i18n'
 import { getI18n } from '@/i18n/server'
-import { DEFAULT_FREE_TOUR_LENGTH, FREE_TOUR_LENGTHS, FREE_TOURS, GUEST_REQUESTS } from '@/lib/booking'
+import { DEFAULT_FREE_TOUR_LENGTH, FREE_TOURS, GUEST_REQUESTS } from '@/lib/booking'
 import { WECHAT_ID, isWhatsAppConfigured } from '@/lib/config'
 
 type Props = { searchParams: Promise<{ package?: string; sent?: string }> }
@@ -71,7 +78,10 @@ export default async function BookPage({ searchParams }: Props) {
   }
 
   const focus = focusFor(pkg.photo)
-  const lengths = pkg.hours ? [pkg.hours] : FREE_TOUR_LENGTHS
+  const lengths = packageLengths(pkg).map((hours) => ({
+    hours,
+    price: formatUsd(packagePriceUsd(pkg, hours), t.common),
+  }))
   const defaultLength = pkg.hours ?? DEFAULT_FREE_TOUR_LENGTH
   // The account route, for people who want an exact slot and in-site chat.
   const accountNext = encodeURIComponent(`/guide?package=${pkg.slug}`)
@@ -175,6 +185,17 @@ export default async function BookPage({ searchParams }: Props) {
                 <dd className="text-right font-medium">{packageHoursLabel(pkg, t.common)}</dd>
               </div>
               <div className="flex justify-between gap-4">
+                <dt className="text-zinc-500">{t.tours.detail.price}</dt>
+                <dd className="text-right font-medium">
+                  {packagePriceLabel(pkg, t.common)}
+                  {isPaidPackage(pkg) && (
+                    <span className="block text-xs font-normal text-zinc-500">
+                      {t.common.wholeTour}
+                    </span>
+                  )}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
                 <dt className="text-zinc-500">{t.tours.detail.district}</dt>
                 <dd className="text-right font-medium">{pkg.district}</dd>
               </div>
@@ -183,7 +204,15 @@ export default async function BookPage({ searchParams }: Props) {
                 <dd className="text-right font-medium">{pkg.meetingPoint}</dd>
               </div>
             </dl>
-            <p className="mt-4 text-xs leading-relaxed text-zinc-500">{t.tours.detail.priceNote}</p>
+            <p className="mt-4 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {t.tours.detail.depositNote}
+            </p>
+            {isPaidPackage(pkg) && (
+              <p className="mt-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                {t.tours.detail.payNote}
+              </p>
+            )}
+            <p className="mt-2 text-xs leading-relaxed text-zinc-500">{t.tours.detail.priceNote}</p>
             <Link
               href={`/tours/${pkg.slug}`}
               className="mt-3 inline-block text-xs underline underline-offset-2 hover:text-zinc-700 dark:hover:text-zinc-300"

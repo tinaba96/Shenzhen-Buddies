@@ -16,6 +16,7 @@ import {
   formatDay,
   formatHourRange,
   formatMoney,
+  FREE_TOUR_LENGTHS,
   FREE_TOURS,
   GUEST_REQUESTS,
   hoursUntilTourStart,
@@ -31,7 +32,14 @@ import {
   type FreeSegment,
   type TimeRange,
 } from '@/lib/booking'
-import { bookingNoteFor } from '@/content/packages'
+import {
+  bookingNoteFor,
+  formatUsd,
+  isPaidPackage,
+  packageLengths,
+  packagePriceLabel,
+  packagePriceUsd,
+} from '@/content/packages'
 import { localizedCn, localizedPackage } from '@/content/packages-i18n'
 import { fill, type Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
@@ -556,7 +564,7 @@ export default async function GuidePage({ searchParams }: Props) {
           <p className="mt-6 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
             {sp.approved
               ? 'Booking confirmed — the tourist has been emailed.'
-              : 'Booking declined — the tourist was refunded and that time slot is free again.'}
+              : 'Booking declined — that time slot is free again. If they paid the US$5 deposit or a tour price directly, refund it by hand.'}
           </p>
         )}
         {sp.cancelled && (
@@ -707,6 +715,20 @@ export default async function GuidePage({ searchParams }: Props) {
                   high: formatMoney(amountCentsForHours(MAX_BOOKING_HOURS)),
                 }, locale)}
           </p>
+          {FREE_TOURS && (
+            <p className="mt-1 text-sm text-zinc-500">{i18n.tours.detail.depositNote}</p>
+          )}
+          {selectedPackage && isPaidPackage(selectedPackage) && (
+            <p className="mt-1 text-sm text-zinc-500">
+              {selectedPackage.title}
+              {meta.sep}
+              {packagePriceLabel(selectedPackage, i18n.common)}
+              {meta.sep}
+              {i18n.common.wholeTour}
+              <br />
+              {i18n.tours.detail.payNote}
+            </p>
+          )}
 
           {user && !isTourist ? (
             <div className="mt-4 rounded-2xl border border-zinc-200 bg-zinc-50 px-6 py-8 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
@@ -808,15 +830,24 @@ export default async function GuidePage({ searchParams }: Props) {
                   ) : (
                   <form action={requestBooking} className="mt-4 space-y-4">
                     <input type="hidden" name="day" value={selectedDay.day} />
+                    {selectedPackage && (
+                      <input type="hidden" name="package" value={selectedPackage.slug} />
+                    )}
                     {FREE_TOURS ? (
                       <FreeBookingFields
                         startOptions={startOptions}
                         labels={b.fields}
                         sep={meta.sep}
                         lengths={
-                          selectedPackage?.hours
-                            ? [selectedPackage.hours]
-                            : undefined
+                          selectedPackage
+                            ? packageLengths(selectedPackage).map((hours) => ({
+                                hours,
+                                price: formatUsd(
+                                  packagePriceUsd(selectedPackage, hours),
+                                  i18n.common,
+                                ),
+                              }))
+                            : FREE_TOUR_LENGTHS.map((hours) => ({ hours, price: null }))
                         }
                       />
                     ) : (
@@ -928,7 +959,7 @@ export default async function GuidePage({ searchParams }: Props) {
         </section>
         )}
 
-        {/* Free pilot: the one quiet ask. Tours cost nothing, donations keep
+        {/* The one quiet ask. Most tours are free, donations keep
             them running — anyone can give, any time, booking or not. */}
         {FREE_TOURS && !isOfficialGuide && (
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-rose-50 px-5 py-4 dark:border-amber-900/40 dark:from-amber-950/20 dark:to-rose-950/20">
@@ -994,15 +1025,15 @@ export default async function GuidePage({ searchParams }: Props) {
                         {localDay(b.day)}
                         {meta.sep}
                         {formatHourRange(b.start_hour, b.end_hour)}
-                        {b.amount_cents != null && (
+                        {/* 0 means the site charged nothing, not that the tour
+                            is free, so it shows no amount. */}
+                        {!!b.amount_cents && (
                           <span className="ml-2 font-normal text-zinc-500">
-                            {b.amount_cents === 0
-                              ? i18n.common.free
-                              : b.status === 'rejected'
-                                ? fill(i18n.booking.mine.refunded, {
-                                    amount: formatMoney(b.amount_cents, b.currency ?? undefined),
-                                  }, locale)
-                                : formatMoney(b.amount_cents, b.currency ?? undefined)}
+                            {b.status === 'rejected'
+                              ? fill(i18n.booking.mine.refunded, {
+                                  amount: formatMoney(b.amount_cents, b.currency ?? undefined),
+                                }, locale)
+                              : formatMoney(b.amount_cents, b.currency ?? undefined)}
                           </span>
                         )}
                       </p>
@@ -1240,7 +1271,7 @@ function GuideAvailability({
       <p className="mt-1 text-sm text-zinc-500">
         Open the days and hours you can guide. Tourists book a{' '}
         {FREE_TOURS
-          ? `free ${MIN_BOOKING_HOURS} or ${MAX_BOOKING_HOURS} hour tour`
+          ? `${MIN_BOOKING_HOURS} or ${MAX_BOOKING_HOURS} hour tour`
           : `${MIN_BOOKING_HOURS}–${MAX_BOOKING_HOURS} hour slot`}{' '}
         inside a window.
       </p>

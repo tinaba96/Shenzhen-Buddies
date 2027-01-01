@@ -98,7 +98,7 @@ export const futianNewDowntown: LocalizedPost = {
     {
       k: 'cta',
       label: '预约入夜后的福田天际线',
-      sub: '天黑以后在商务区走两到三个小时，有本地伙伴带路，知道什么时候去哪里。',
+      sub: '天黑以后在商务区走两个小时，有本地伙伴带路，知道什么时候去哪里。',
     },
   ],
   faq: [

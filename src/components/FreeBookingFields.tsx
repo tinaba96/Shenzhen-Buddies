@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import {
   DEFAULT_FREE_TOUR_LENGTH,
-  FREE_TOUR_LENGTHS,
   formatHour,
 } from '@/lib/booking'
 
@@ -14,20 +13,21 @@ type StartOption = { hour: number; maxDuration: number }
 type Labels = {
   tourLength: string
   hourTour: string
-  free: string
+  // Shown when no experience is picked yet, so no price is known.
+  priceVaries: string
   startTime: string
   hours: string
 }
 
-// The free-pilot replacement for BookingFields: instead of start + end time
-// dropdowns, the tourist picks one of the fixed free lengths and a start time.
+// The replacement for BookingFields while the site has no checkout: instead of
+// start + end time dropdowns, the tourist picks a fixed length and a start time.
 // Same wire contract as BookingFields — start_hour + a hidden duration — so
 // the server action and everything behind it is unchanged. BookingFields
 // itself is kept for the day paid bookings come back (FREE_TOURS in
 // lib/booking).
 export function FreeBookingFields({
   startOptions,
-  lengths = FREE_TOUR_LENGTHS,
+  lengths,
   labels: t,
   sep,
 }: {
@@ -35,17 +35,19 @@ export function FreeBookingFields({
   labels: Labels
   // The locale's meta-line separator (LOCALE_META[locale].sep).
   sep: string
-  // The lengths to show. A package sold at one length only (its `hours`)
-  // narrows this to that one; otherwise every free length is on offer.
-  lengths?: number[]
+  // The lengths to show, each with its price already worded ("US$30", "Free"),
+  // or null when no experience is picked. A package sold at one length only
+  // passes just that one.
+  lengths: { hours: number; price: string | null }[]
 }) {
   // A length is offered only if some start hour leaves room for it that day.
-  const available = lengths.filter((l) =>
+  const all = lengths.map((l) => l.hours)
+  const available = all.filter((l) =>
     startOptions.some((o) => o.maxDuration >= l),
   )
   const defaultLength = available.includes(DEFAULT_FREE_TOUR_LENGTH)
     ? DEFAULT_FREE_TOUR_LENGTH
-    : (available[available.length - 1] ?? lengths[lengths.length - 1])
+    : (available[available.length - 1] ?? all[all.length - 1])
 
   const [length, setLength] = useState(defaultLength)
   const validStarts = startOptions.filter((o) => o.maxDuration >= length)
@@ -57,6 +59,8 @@ export function FreeBookingFields({
     ? startHour
     : (validStarts[0]?.hour ?? 0)
   const endHour = effectiveStart + length
+  const priceOf = (hours: number) =>
+    lengths.find((l) => l.hours === hours)?.price ?? t.priceVaries
 
   return (
     <div className="space-y-4">
@@ -67,7 +71,7 @@ export function FreeBookingFields({
       <div>
         <span className="text-sm font-medium">{t.tourLength}</span>
         <div className="mt-1.5 grid grid-cols-2 gap-3">
-          {lengths.map((l) => {
+          {all.map((l) => {
             const selected = l === length
             const offered = available.includes(l)
             return (
@@ -89,7 +93,7 @@ export function FreeBookingFields({
                 <span
                   className={`block text-xs ${selected ? 'opacity-80' : 'text-emerald-600 dark:text-emerald-400'}`}
                 >
-                  {t.free}
+                  {priceOf(l)}
                 </span>
               </button>
             )
@@ -112,7 +116,7 @@ export function FreeBookingFields({
         </select>
       </label>
 
-      {/* Live summary: start → end · hours · free */}
+      {/* Live summary: start → end · hours · price */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
         <div className="flex items-center gap-2 text-sm">
           <span className="font-semibold">{formatHour(effectiveStart)}</span>
@@ -124,7 +128,7 @@ export function FreeBookingFields({
           <span className="text-zinc-500">{sep.trimStart()}{t.hours.replace('{n}', String(length))}</span>
         </div>
         <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-          {t.free}
+          {priceOf(length)}
         </span>
       </div>
     </div>
